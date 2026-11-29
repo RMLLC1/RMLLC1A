@@ -1,6 +1,6 @@
 # Paper portfolio (SIMULATED — not real money)
 
-**Updated:** 2026-11-28T16:00:45Z  
+**Updated:** 2026-11-29T16:00:27Z  
 **Base currency:** USD  
 **Starting cash:** 200,000.00  
 **Cash:** 0.00  
@@ -21,14 +21,14 @@
 - **Hold for daily dividends — do not sell** income SATA unless Rodney overrides.
 
 **Marks:**
-- BTC-USD: **$59439.9883** (yahoo_v8_chart_1m)
+- BTC-USD: **$59929.2891** (yahoo_v8_chart_1m)
 - GDXU: **$59.1900** (yahoo_v8_chart_1m)
 - MRVL: **$139.9217** (yahoo_v8_chart_1m)
 - NVDA: **$149.8000** (yahoo_v8_chart_1m)
 - SATA: **$92.0000** (yahoo_v8_chart_1m)
-- SOL-USD: **$70.6300** (yahoo_v8_chart_1m)
+- SOL-USD: **$72.0300** (yahoo_v8_chart_1m)
 - UXRP: **$6.3500** (yahoo_v8_chart_1m)
-- XRP-USD: **$0.9413** (yahoo_v8_chart_1m)
+- XRP-USD: **$0.9451** (yahoo_v8_chart_1m)
 
 ## Positions
 
