@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T09:00:39Z",
+  "updated": "2026-11-30T16:00:12Z",
   "always_include": [
     "GDXU",
     "UXRP",
@@ -11,6 +11,7 @@
     "SATA"
   ],
   "open_position_symbols": [
+    "GDXU",
     "SATA"
   ],
   "monitor": {
