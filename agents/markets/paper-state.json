@@ -1,7 +1,7 @@
 {
   "starting_cash": 200000.0,
   "cash": 0.0,
-  "updated": "2026-11-29T16:00:27Z",
+  "updated": "2026-11-30T09:00:39Z",
   "positions": [
     {
       "symbol": "UXRP",
@@ -12,19 +12,19 @@
     },
     {
       "symbol": "GDXU",
-      "qty": 0.0,
-      "avg_cost": 48.77,
-      "cost_basis": 0.0,
-      "last_upl_pct": 19.07
+      "qty": 832.23478341922,
+      "avg_cost": 60.0792,
+      "cost_basis": 50000.0,
+      "last_upl_pct": 0.0
     },
     {
       "symbol": "SATA",
-      "qty": 1251.0055498305323,
+      "qty": 718.2972608895565,
       "avg_cost": 92.016051,
-      "cost_basis": 115112.59,
+      "cost_basis": 66094.88,
       "hold_for_dividends": true,
       "no_sell": true,
-      "last_upl_pct": -0.02
+      "last_upl_pct": 2.0
     },
     {
       "symbol": "NVDA",
@@ -962,6 +962,52 @@
       "params_text": "Text: buy $50,000 SATA at best. Exits: +1% arm / 0.5% trail market. NO hard stop. NO scale-outs.",
       "fill_price": 92.05,
       "fill_qty": 543.1830526887561
+    },
+    {
+      "id": "SB-SATA-3",
+      "symbol": "SATA",
+      "type": "SELL_BEST",
+      "status": "FILLED",
+      "source": "text_order",
+      "text_order_id": "CO-20261130-GDXU62-1",
+      "allow_sata_sell": true,
+      "rodney_override_sata_sell": true,
+      "skip_profit_to_sata": true,
+      "notional": 50000.0,
+      "params_text": "Text: sell $50,000.00 SATA (SELL_BEST)",
+      "fill_price": 93.86,
+      "fill_qty": 532.7082889409759
+    },
+    {
+      "id": "BB-GDXU-5",
+      "symbol": "GDXU",
+      "type": "BUY_BEST",
+      "status": "FILLED",
+      "notional": 50000.0,
+      "attach_trailing_stop": true,
+      "attach_trading_exits": true,
+      "arm_pct": 0.03,
+      "trail_pct": 0.005,
+      "no_hard_stop": true,
+      "no_scale_outs": true,
+      "scale_out_levels": [],
+      "source": "text_order",
+      "text_order_id": "CO-20261130-GDXU62-2",
+      "params_text": "Text: buy $50,000 GDXU at best. Exits (GDXU): arm +3% / 0.5% trail market. NO hard stop. NO scale-outs.",
+      "fill_price": 60.0792,
+      "fill_qty": 832.23478341922
+    },
+    {
+      "id": "TS-GDXU-9",
+      "symbol": "GDXU",
+      "type": "TRAILING_STOP_LIMIT_SELL",
+      "status": "PENDING_ARM",
+      "arm_price": 61.8816,
+      "trail_pct": 0.005,
+      "fill_at_market": true,
+      "entry_group": "BB-GDXU-5",
+      "entry_price": 60.0792,
+      "params_text": "Arm +3% \u2192 $61.8816. Trail 0.5% \u2192 market sell on reverse. (group BB-GDXU-5)"
     }
   ],
   "trade_log": [
@@ -1405,20 +1451,27 @@
       "price": 92.05,
       "cash_after": 0.0,
       "rationale": "BUY_BEST BB-SATA-2 auto-filled at best available; hold for dividends"
+    },
+    {
+      "time": "2026-11-30T09:00:39Z",
+      "side": "SELL",
+      "symbol": "SATA",
+      "qty": 532.7082889409759,
+      "price": 93.86,
+      "cash_after": 50000.0,
+      "rationale": "SELL_BEST SB-SATA-3 auto-filled at best available"
+    },
+    {
+      "time": "2026-11-30T09:00:39Z",
+      "side": "BUY",
+      "symbol": "GDXU",
+      "qty": 832.23478341922,
+      "price": 60.0792,
+      "cash_after": 0.0,
+      "rationale": "BUY_BEST BB-GDXU-5 auto-filled at best available"
     }
   ],
   "events": [
-    "2026-11-27T14:10:22Z GDXU STALE_QUOTE age=133882s mark=50.3 \u2014 order logic skipped",
-    "2026-11-27T14:15:38Z GDXU STALE_QUOTE age=134198s mark=50.3 \u2014 order logic skipped",
-    "2026-11-27T14:20:32Z GDXU STALE_QUOTE age=134492s mark=50.3 \u2014 order logic skipped",
-    "2026-11-27T14:25:28Z GDXU STALE_QUOTE age=134788s mark=50.3 \u2014 order logic skipped",
-    "2026-11-27T14:30:51Z GDXU mark=55.8301 {'id': 'TS-GDXU-8', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
-    "2026-11-27T14:35:36Z GDXU mark=56.0350 {'id': 'TS-GDXU-8', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
-    "2026-11-27T14:40:36Z GDXU mark=54.6801 {'id': 'TS-GDXU-8', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
-    "2026-11-27T14:45:28Z GDXU mark=55.5900 {'id': 'TS-GDXU-8', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
-    "2026-11-27T14:50:30Z GDXU mark=55.5000 {'id': 'TS-GDXU-8', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
-    "2026-11-27T14:55:36Z GDXU mark=55.6101 {'id': 'TS-GDXU-8', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
-    "2026-11-27T15:00:38Z GDXU mark=55.1400 {'id': 'TS-GDXU-8', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
     "2026-11-27T15:05:34Z GDXU mark=55.0500 {'id': 'TS-GDXU-8', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
     "2026-11-27T15:10:21Z GDXU mark=55.5200 {'id': 'TS-GDXU-8', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
     "2026-11-27T15:15:36Z GDXU mark=55.7999 {'id': 'TS-GDXU-8', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
@@ -1457,7 +1510,18 @@
     "2026-11-27T19:45:15Z SATA mark=92.0500 {'id': 'LB-SATA-1', 'symbol': 'SATA', 'event': 'WORKING_BUY', 'limit': 92.0}",
     "2026-11-27T19:45:23Z TEXT cancel LB-SATA-1",
     "2026-11-27T19:45:23Z TEXT queued BB-SATA-2 BUY_BEST SATA $50000.0",
-    "2026-11-27T19:45:24Z SATA mark=92.0500 {'id': 'BB-SATA-2', 'symbol': 'SATA', 'event': 'FILLED_BUY', 'side': 'BUY', 'qty': 543.1830526887561, 'price': 92.05, 'cost': 50000.0}"
+    "2026-11-27T19:45:24Z SATA mark=92.0500 {'id': 'BB-SATA-2', 'symbol': 'SATA', 'event': 'FILLED_BUY', 'side': 'BUY', 'qty': 543.1830526887561, 'price': 92.05, 'cost': 50000.0}",
+    "2026-11-30T09:00:39Z conditional CO-20261130-GDXU62 TRIGGERED: GDXU 60.0792 <= 62.0",
+    "2026-11-30T09:00:39Z TEXT queued SB-SATA-3 SELL_BEST SATA",
+    "2026-11-30T09:00:39Z conditional CO-20261130-GDXU62 step 1: queued SB-SATA-3",
+    "2026-11-30T09:00:39Z TEXT queued BB-GDXU-5 BUY_BEST GDXU $50000.0",
+    "2026-11-30T09:00:39Z conditional CO-20261130-GDXU62 step 2: queued BB-GDXU-5",
+    "2026-11-30T09:00:39Z SATA DIVIDEND paper $64.5519 (1251.0055 \u00d7 $0.0516) \u2192 dividend_cash (earned_total $463.7523)",
+    "2026-11-30T09:00:39Z SATA mark=93.8600 {'id': 'SB-SATA-3', 'symbol': 'SATA', 'event': 'FILLED_SELL', 'side': 'SELL', 'qty': 532.7082889409759, 'price': 93.86, 'proceeds': 50000.0, 'basis_released': 49017.71}",
+    "2026-11-30T09:00:39Z GDXU mark=60.0792 {'id': 'BB-GDXU-5', 'symbol': 'GDXU', 'event': 'FILLED_BUY', 'side': 'BUY', 'qty': 832.23478341922, 'price': 60.0792, 'cost': 50000.0}",
+    "2026-11-30T09:00:39Z GDXU attached TS-GDXU-9 PENDING_ARM arm=61.8816",
+    "2026-11-30T09:00:39Z GDXU no hard stop (Rodney DCA / no_hard_stop) group=BB-GDXU-5",
+    "2026-11-30T09:00:39Z GDXU mark=60.0792 {'id': 'TS-GDXU-9', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}"
   ],
   "auto_execute": true,
   "standing_rules": {
@@ -1530,8 +1594,8 @@
       "note": "Rodney 2026-11-27: once the GDXU trade closes, keep $50k cash for trading and buy SATA with the remainder of the proceeds."
     }
   },
-  "dividend_cash": 0,
-  "last_sata_dividend_day": "2026-11-27",
+  "dividend_cash": 64.5519,
+  "last_sata_dividend_day": "2026-11-30",
   "dividend_log": [
     {
       "date": "2026-11-03",
@@ -1653,13 +1717,21 @@
       "per_share": 0.0516,
       "amount": 26.6949,
       "earned_total_after": 399.2004
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "SATA",
+      "qty": 1251.0055498305323,
+      "per_share": 0.0516,
+      "amount": 64.5519,
+      "earned_total_after": 463.7523
     }
   ],
   "restore_note": {
     "source": "bc-a5e8f5ec John Cloud Telegram poll Oct 29 balances + Oct 28 SO-29 fill",
     "wrong_book_backup": "/tmp/paper-state-WRONG-sept28-backup.json"
   },
-  "dividends_earned_total": 399.2004,
+  "dividends_earned_total": 463.7523,
   "pending_sata_buyback": {
     "id": "SATA-BUYBACK-FROM-GDXU-20261116",
     "status": "COMPLETED",
@@ -1701,7 +1773,7 @@
   "conditional_orders": [
     {
       "id": "CO-20261130-GDXU62",
-      "status": "PENDING",
+      "status": "TRIGGERED",
       "created": "2026-11-30T03:45:26Z",
       "raw_text": "If GDXU at $62 or less at pre-market open then sell $50k SATA at best and buy $50k GDXU at best and apply rules.",
       "eval_date_et": "2026-11-30",
@@ -1726,7 +1798,9 @@
           "attach_exits": true,
           "raw_text": "Buy $50k GDXU at best, apply rules (conditional CO-20261130-GDXU62)"
         }
-      ]
+      ],
+      "evaluated_at": "2026-11-30T09:00:39Z",
+      "evaluated_mark": 60.0792
     }
   ]
 }

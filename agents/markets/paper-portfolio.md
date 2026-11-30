@@ -1,11 +1,11 @@
 # Paper portfolio (SIMULATED — not real money)
 
-**Updated:** 2026-11-29T16:00:27Z  
+**Updated:** 2026-11-30T09:00:39Z  
 **Base currency:** USD  
 **Starting cash:** 200,000.00  
 **Cash:** 0.00  
-**Dividend cash (SATA collected):** 0.0000  
-**Dividends earned total (running):** 399.2004  
+**Dividend cash (SATA collected):** 64.5519  
+**Dividends earned total (running):** 463.7523  
 **Mode:** PAPER only — **auto-execute** open buy/sell orders on each poll  
 **Price feed:** Yahoo Finance v8 1m chart (near-live poll; premarket + regular; may lag)  
 **Notify:** Gmail + Telegram on buy/sell fills (with balances) — never on mark/price updates  
@@ -21,20 +21,21 @@
 - **Hold for daily dividends — do not sell** income SATA unless Rodney overrides.
 
 **Marks:**
-- BTC-USD: **$59929.2891** (yahoo_v8_chart_1m)
-- GDXU: **$59.1900** (yahoo_v8_chart_1m)
-- MRVL: **$139.9217** (yahoo_v8_chart_1m)
-- NVDA: **$149.8000** (yahoo_v8_chart_1m)
-- SATA: **$92.0000** (yahoo_v8_chart_1m)
-- SOL-USD: **$72.0300** (yahoo_v8_chart_1m)
+- BTC-USD: **$59453.0898** (yahoo_v8_chart_1m)
+- GDXU: **$60.0792** (yahoo_v8_chart_1m)
+- MRVL: **$145.5400** (yahoo_v8_chart_1m)
+- NVDA: **$150.4713** (yahoo_v8_chart_1m)
+- SATA: **$93.8600** (yahoo_v8_chart_1m)
+- SOL-USD: **$71.4700** (yahoo_v8_chart_1m)
 - UXRP: **$6.3500** (yahoo_v8_chart_1m)
-- XRP-USD: **$0.9451** (yahoo_v8_chart_1m)
+- XRP-USD: **$0.9388** (yahoo_v8_chart_1m)
 
 ## Positions
 
 | Symbol | Side | Qty | Avg cost | Cost basis | Mark | UPL |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| SATA | LONG | 1251.0055 | 92.0161 | 115,112.59 | 92.0000 | -20.08 |
+| GDXU | LONG | 832.2348 | 60.0792 | 50,000.00 | 60.0792 | 0.00 |
+| SATA | LONG | 718.2973 | 92.0161 | 66,094.88 | 93.8600 | 1,324.50 |
 
 ## Open orders (PAPER)
 
@@ -44,11 +45,10 @@
 | PB-SATA-4 | SATA | BUY_BEST | **UNWOUND** | Buy $8621.96 SATA (trading profit + any dividend cash). HOLD for daily dividends — do not sell. UNWOUND 2026-11-04T10:31:45Z paper rewind (do not re-fire). |
 | PB-SATA-10 | SATA | BUY_BEST | **UNWOUND** | Reinvest $24.76 SATA dividend cash (daily). HOLD for daily dividends — do not sell. UNWOUND 2026-11-10T00:06:10Z — reverse duplicate/early dividend reinvest (Nov9 already credited; UTC/NY date bug). |
 | PB-SATA-11 | SATA | BUY_BEST | **UNWOUND** | Reinvest $24.77 SATA dividend cash (daily). HOLD for daily dividends — do not sell. UNWOUND 2026-11-10T00:06:10Z — reverse duplicate/early dividend reinvest (Nov9 already credited; UTC/NY date bug). |
+| TS-GDXU-9 | GDXU | TRAILING_STOP_LIMIT_SELL | **PENDING_ARM** | Arm +3% → $61.8816. Trail 0.5% → market sell on reverse. (group BB-GDXU-5) |
 
 ## Trade log (buys/sells)
 
-- 2026-11-16T20:57:55Z **SELL** SATA qty=252.2191680112639 @ $94.87999725341797 → cash $23930.55
-- 2026-11-16T20:58:24Z **BUY** GDXU qty=373.5646411492827 @ $64.05999755859375 → cash $0.0
 - 2026-11-17T15:00:26Z **SELL_MARKET** GDXU qty=373.5646411492827 @ $67.25 → cash $25122.22
 - 2026-11-17T15:00:26Z **BUY** SATA qty=13.488643749548233 @ $95.0999984741211 → cash $23930.55
 - 2026-11-17T15:00:59Z **BUY** SATA qty=251.6356507251896 @ $95.0999984741211 → cash $0.0
@@ -59,21 +59,23 @@
 - 2026-11-27T17:00:56Z **SELL_MARKET** GDXU qty=1993.9821424487884 @ $57.72999954223633 → cash $115112.59
 - 2026-11-27T17:00:56Z **BUY** SATA qty=707.8224971417761 @ $91.98999786376953 → cash $50000.0
 - 2026-11-27T19:45:24Z **BUY** SATA qty=543.1830526887561 @ $92.05 → cash $0.0
+- 2026-11-30T09:00:39Z **SELL** SATA qty=532.7082889409759 @ $93.86 → cash $50000.0
+- 2026-11-30T09:00:39Z **BUY** GDXU qty=832.23478341922 @ $60.0792 → cash $0.0
 
 ## Recent events
 
-- 2026-11-27T16:51:03Z GDXU mark=57.6210 {'id': 'TS-GDXU-8', 'symbol': 'GDXU', 'event': 'TRAILED', 'high_water': 57.62099838256836, 'stop': 57.3329}
-- 2026-11-27T16:55:35Z GDXU mark=58.0700 {'id': 'TS-GDXU-8', 'symbol': 'GDXU', 'event': 'TRAILED', 'high_water': 58.06999969482422, 'stop': 57.7796}
-- 2026-11-27T17:00:56Z GDXU mark=57.7300 {'id': 'TS-GDXU-8', 'symbol': 'GDXU', 'event': 'FILLED_MARKET', 'side': 'SELL', 'limit': 57.7796, 'price': 57.72999954223633, 'qty': 1993.9821424487884, 'proceeds': 115112.59}
-- 2026-11-27T17:00:56Z queued PB-SATA-18 $65112.59 (EXIT_REMAINDER_TO_SATA)
-- 2026-11-27T17:00:56Z GDXU exit_redeploy: keep $50,000.00 cash, $65,112.59 -> SATA
-- 2026-11-27T17:00:56Z SATA mark=91.9900 {'id': 'PB-SATA-18', 'symbol': 'SATA', 'event': 'FILLED_BUY', 'side': 'BUY', 'qty': 707.8224971417761, 'price': 91.98999786376953, 'cost': 65112.59}
-- 2026-11-27T19:40:28Z TEXT queued LB-SATA-1 LIMIT_BUY SATA @92.0 $50000.0
-- 2026-11-27T19:40:30Z SATA mark=92.0500 {'id': 'LB-SATA-1', 'symbol': 'SATA', 'event': 'WORKING_BUY', 'limit': 92.0}
-- 2026-11-27T19:45:15Z SATA mark=92.0500 {'id': 'LB-SATA-1', 'symbol': 'SATA', 'event': 'WORKING_BUY', 'limit': 92.0}
-- 2026-11-27T19:45:23Z TEXT cancel LB-SATA-1
-- 2026-11-27T19:45:23Z TEXT queued BB-SATA-2 BUY_BEST SATA $50000.0
 - 2026-11-27T19:45:24Z SATA mark=92.0500 {'id': 'BB-SATA-2', 'symbol': 'SATA', 'event': 'FILLED_BUY', 'side': 'BUY', 'qty': 543.1830526887561, 'price': 92.05, 'cost': 50000.0}
+- 2026-11-30T09:00:39Z conditional CO-20261130-GDXU62 TRIGGERED: GDXU 60.0792 <= 62.0
+- 2026-11-30T09:00:39Z TEXT queued SB-SATA-3 SELL_BEST SATA
+- 2026-11-30T09:00:39Z conditional CO-20261130-GDXU62 step 1: queued SB-SATA-3
+- 2026-11-30T09:00:39Z TEXT queued BB-GDXU-5 BUY_BEST GDXU $50000.0
+- 2026-11-30T09:00:39Z conditional CO-20261130-GDXU62 step 2: queued BB-GDXU-5
+- 2026-11-30T09:00:39Z SATA DIVIDEND paper $64.5519 (1251.0055 × $0.0516) → dividend_cash (earned_total $463.7523)
+- 2026-11-30T09:00:39Z SATA mark=93.8600 {'id': 'SB-SATA-3', 'symbol': 'SATA', 'event': 'FILLED_SELL', 'side': 'SELL', 'qty': 532.7082889409759, 'price': 93.86, 'proceeds': 50000.0, 'basis_released': 49017.71}
+- 2026-11-30T09:00:39Z GDXU mark=60.0792 {'id': 'BB-GDXU-5', 'symbol': 'GDXU', 'event': 'FILLED_BUY', 'side': 'BUY', 'qty': 832.23478341922, 'price': 60.0792, 'cost': 50000.0}
+- 2026-11-30T09:00:39Z GDXU attached TS-GDXU-9 PENDING_ARM arm=61.8816
+- 2026-11-30T09:00:39Z GDXU no hard stop (Rodney DCA / no_hard_stop) group=BB-GDXU-5
+- 2026-11-30T09:00:39Z GDXU mark=60.0792 {'id': 'TS-GDXU-9', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}
 
 ## Rules
 
