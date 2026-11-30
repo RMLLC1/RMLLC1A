@@ -249,6 +249,55 @@ def queue_sata_profit_buy(state: dict, profit: float, events: list, now: str) ->
     return div_sweep
 
 
+def evaluate_conditional_orders(
+    state: dict, marks: dict, now_et: datetime, events: list, now: str
+) -> None:
+    """One-shot price-conditional order bundles stored in state['conditional_orders'].
+
+    Each bundle waits for eval_date_et at/after eval_after_et (HH:MM ET). On the first poll in
+    that window it checks trigger.symbol mark <= trigger.max_price; if true, it queues the
+    listed text-order docs (in order) via apply_text_orders.apply_one; otherwise it is closed.
+    """
+    from apply_text_orders import apply_one
+
+    for co in state.get("conditional_orders") or []:
+        if co.get("status") != "PENDING":
+            continue
+        eval_date = str(co.get("eval_date_et", ""))
+        today = now_et.strftime("%Y-%m-%d")
+        if today > eval_date:
+            co["status"] = "EXPIRED"
+            events.append(f"{now} conditional {co.get('id')} EXPIRED (window {eval_date} passed)")
+            continue
+        if today < eval_date:
+            continue
+        hh, mm = str(co.get("eval_after_et", "04:00")).split(":")
+        if now_et.time() < time(int(hh), int(mm)):
+            continue
+        trig = co.get("trigger") or {}
+        sym = str(trig.get("symbol", "")).upper()
+        mark = (marks.get(sym) or {}).get("mark")
+        if mark is None:
+            continue
+        co["evaluated_at"] = now
+        co["evaluated_mark"] = float(mark)
+        if float(mark) > float(trig.get("max_price", 0)) + 1e-9:
+            co["status"] = "NOT_TRIGGERED"
+            events.append(
+                f"{now} conditional {co.get('id')} NOT_TRIGGERED: {sym} {float(mark):.4f} > {trig.get('max_price')}"
+            )
+            continue
+        co["status"] = "TRIGGERED"
+        events.append(
+            f"{now} conditional {co.get('id')} TRIGGERED: {sym} {float(mark):.4f} <= {trig.get('max_price')}"
+        )
+        for i, doc in enumerate(co.get("then") or []):
+            d = dict(doc)
+            d.setdefault("id", f"{co.get('id')}-{i + 1}")
+            res = apply_one(state, d, events, now)
+            events.append(f"{now} conditional {co.get('id')} step {i + 1}: {res.get('detail')}")
+
+
 def try_exit_redeploy(
     state: dict, sym: str, pos: dict, cash: float, events: list, now: str
 ) -> bool:
@@ -1924,6 +1973,8 @@ def main() -> None:
     state["auto_execute"] = True
     events = []
     fills = []  # only buy/sell fills — email-worthy
+
+    evaluate_conditional_orders(state, marks, now_et, events, now)
 
     pos_by_sym = {p["symbol"]: p for p in state["positions"]}
     cash = float(state["cash"])

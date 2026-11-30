@@ -1697,5 +1697,36 @@
       "fill_qty": 251.6356507251896,
       "notional": 23930.55
     }
-  }
+  },
+  "conditional_orders": [
+    {
+      "id": "CO-20261130-GDXU62",
+      "status": "PENDING",
+      "created": "2026-11-30T03:45:26Z",
+      "raw_text": "If GDXU at $62 or less at pre-market open then sell $50k SATA at best and buy $50k GDXU at best and apply rules.",
+      "eval_date_et": "2026-11-30",
+      "eval_after_et": "04:00",
+      "trigger": {
+        "symbol": "GDXU",
+        "max_price": 62.0
+      },
+      "then": [
+        {
+          "action": "SELL_BEST",
+          "symbol": "SATA",
+          "notional": 50000.0,
+          "allow_sata_sell": true,
+          "skip_profit_to_sata": true,
+          "raw_text": "Sell $50k SATA at best (conditional CO-20261130-GDXU62)"
+        },
+        {
+          "action": "BUY_BEST",
+          "symbol": "GDXU",
+          "notional": 50000.0,
+          "attach_exits": true,
+          "raw_text": "Buy $50k GDXU at best, apply rules (conditional CO-20261130-GDXU62)"
+        }
+      ]
+    }
+  ]
 }
