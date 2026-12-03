@@ -1,11 +1,11 @@
 # Paper portfolio (SIMULATED — not real money)
 
-**Updated:** 2026-12-02T16:00:22Z  
+**Updated:** 2026-12-03T09:00:11Z  
 **Base currency:** USD  
 **Starting cash:** 200,000.00  
 **Cash:** 50,000.00  
-**Dividend cash (SATA collected):** 139.6701  
-**Dividends earned total (running):** 538.8705  
+**Dividend cash (SATA collected):** 177.7242  
+**Dividends earned total (running):** 576.9246  
 **Mode:** PAPER only — **auto-execute** open buy/sell orders on each poll  
 **Price feed:** Yahoo Finance v8 1m chart (near-live poll; premarket + regular; may lag)  
 **Notify:** Gmail + Telegram on buy/sell fills (with balances) — never on mark/price updates  
@@ -21,20 +21,20 @@
 - **Hold for daily dividends — do not sell** income SATA unless Rodney overrides.
 
 **Marks:**
-- BTC-USD: **$59626.8086** (yahoo_v8_chart_1m)
-- GDXU: **$60.3350** (yahoo_v8_chart_1m)
-- MRVL: **$151.0650** (yahoo_v8_chart_1m)
-- NVDA: **$151.1150** (yahoo_v8_chart_1m)
-- SATA: **$90.5445** (yahoo_v8_chart_1m)
-- SOL-USD: **$72.1300** (yahoo_v8_chart_1m)
-- UXRP: **$6.1200** (yahoo_v8_chart_1m)
-- XRP-USD: **$0.9350** (yahoo_v8_chart_1m)
+- BTC-USD: **$55813.1797** (yahoo_v8_chart_1m)
+- GDXU: **$60.9700** (yahoo_v8_chart_1m)
+- MRVL: **$156.5877** (yahoo_v8_chart_1m)
+- NVDA: **$152.0286** (yahoo_v8_chart_1m)
+- SATA: **$90.4800** (yahoo_v8_chart_1m)
+- SOL-USD: **$66.8400** (yahoo_v8_chart_1m)
+- UXRP: **$6.2400** (yahoo_v8_chart_1m)
+- XRP-USD: **$0.8987** (yahoo_v8_chart_1m)
 
 ## Positions
 
 | Symbol | Side | Qty | Avg cost | Cost basis | Mark | UPL |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| SATA | LONG | 737.4831 | 91.9704 | 67,826.59 | 90.5445 | -1,051.55 |
+| SATA | LONG | 737.4831 | 91.9704 | 67,826.59 | 90.4800 | -1,099.12 |
 
 ## Open orders (PAPER)
 
@@ -62,7 +62,6 @@
 
 ## Recent events
 
-- 2026-12-01T11:15:13Z GDXU mark=61.9000 {'id': 'TS-GDXU-9', 'symbol': 'GDXU', 'event': 'ARMED', 'high_water': 61.9, 'stop': 61.5905}
 - 2026-12-01T11:20:16Z GDXU mark=62.2000 {'id': 'TS-GDXU-9', 'symbol': 'GDXU', 'event': 'TRAILED', 'high_water': 62.2, 'stop': 61.889}
 - 2026-12-01T11:25:19Z GDXU mark=62.0893 {'id': 'TS-GDXU-9', 'symbol': 'GDXU', 'event': 'ARMED_HOLD', 'stop': 61.889}
 - 2026-12-01T11:30:19Z GDXU mark=62.0960 {'id': 'TS-GDXU-9', 'symbol': 'GDXU', 'event': 'ARMED_HOLD', 'stop': 61.889}
@@ -74,6 +73,7 @@
 - 2026-12-01T11:50:12Z GDXU exit_redeploy: keep $50,000.00 cash, $1,731.71 -> SATA
 - 2026-12-01T11:50:12Z SATA mark=90.2600 {'id': 'PB-SATA-19', 'symbol': 'SATA', 'event': 'FILLED_BUY', 'side': 'BUY', 'qty': 19.185796587635718, 'price': 90.26, 'cost': 1731.71}
 - 2026-12-02T09:00:15Z SATA DIVIDEND paper $38.0541 (737.4831 × $0.0516) → dividend_cash (earned_total $538.8705)
+- 2026-12-03T09:00:11Z SATA DIVIDEND paper $38.0541 (737.4831 × $0.0516) → dividend_cash (earned_total $576.9246)
 
 ## Rules
 
