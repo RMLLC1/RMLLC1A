@@ -71,26 +71,61 @@ def fetch_yahoo(symbol: str) -> dict:
                 last_1m = float(cl)
                 break
     regular = meta.get("regularMarketPrice")
+    fullday = meta.get("fulldayPrice")
     previous = meta.get("previousClose") or meta.get("chartPreviousClose")
-    mark = last_1m if last_1m is not None else regular
-    rtime = last_ts or meta.get("regularMarketTime")
+    regular_ts = meta.get("regularMarketTime")
+    now_ts = int(datetime.now(timezone.utc).timestamp())
+
+    # Prefer the most live print available:
+    # 1) latest 1m bar (pre/post included), 2) fulldayPrice (extended-hours composite),
+    # 3) regularMarketPrice last. Avoid latching overnight regular close when
+    # premarket has already printed a newer fullday/1m level.
+    mark = None
+    mark_source = None
+    rtime = None
+    if last_1m is not None and last_ts is not None:
+        age_1m = now_ts - int(last_ts)
+        if age_1m <= 15 * 60 or fullday is None:
+            mark = float(last_1m)
+            mark_source = "last_1m"
+            rtime = int(last_ts)
+        else:
+            # Stale 1m gap in sparse pre/post — prefer fullday over yesterday's regular.
+            mark = float(fullday)
+            mark_source = "fulldayPrice"
+            rtime = int(last_ts)  # best available clock; still stale-aware below
+    elif fullday is not None:
+        mark = float(fullday)
+        mark_source = "fulldayPrice"
+        rtime = int(last_ts) if last_ts is not None else regular_ts
+    elif regular is not None:
+        mark = float(regular)
+        mark_source = "regularMarketPrice"
+        rtime = regular_ts
+
     age_sec = None
     fresh = True
     if rtime is not None:
-        age_sec = int(datetime.now(timezone.utc).timestamp() - int(rtime))
+        age_sec = int(now_ts - int(rtime))
         # Allow up to ~15 min staleness for 1m polling; crypto usually fresher.
         fresh = age_sec <= 15 * 60
+    # fulldayPrice with no bar clock: treat as fresh during extended hours when Yahoo says so.
+    if mark_source == "fulldayPrice" and last_ts is None and meta.get("hasPrePostMarketData"):
+        fresh = True
+        age_sec = 0
     return {
         "symbol": symbol,
         "yahoo_symbol": yahoo_sym,
         "mark": float(mark) if mark is not None else None,
         "regularMarketPrice": regular,
+        "fulldayPrice": fullday,
         "previousClose": previous,
         "last_1m": last_1m,
-        "regularMarketTime": meta.get("regularMarketTime"),
+        "regularMarketTime": regular_ts,
         "bar_time": last_ts,
         "quote_age_sec": age_sec,
         "fresh": fresh,
+        "mark_source": mark_source,
         "instrumentType": meta.get("instrumentType"),
         "exchangeTimezoneName": meta.get("exchangeTimezoneName"),
         "source": "yahoo_v8_chart_1m",
@@ -247,6 +282,93 @@ def queue_sata_profit_buy(state: dict, profit: float, events: list, now: str) ->
         now,
     )
     return div_sweep
+
+
+def evaluate_conditional_orders(
+    state: dict, marks: dict, now_et: datetime, events: list, now: str
+) -> None:
+    """One-shot price-conditional order bundles stored in state['conditional_orders'].
+
+    Each bundle waits for eval_date_et at/after eval_after_et (HH:MM ET). On the first poll in
+    that window it checks trigger.symbol mark <= trigger.max_price; if true, it queues the
+    listed text-order docs (in order) via apply_text_orders.apply_one; otherwise it is closed.
+    """
+    from apply_text_orders import apply_one
+
+    for co in state.get("conditional_orders") or []:
+        if co.get("status") != "PENDING":
+            continue
+        eval_date = str(co.get("eval_date_et", ""))
+        today = now_et.strftime("%Y-%m-%d")
+        if today > eval_date:
+            co["status"] = "EXPIRED"
+            events.append(f"{now} conditional {co.get('id')} EXPIRED (window {eval_date} passed)")
+            continue
+        if today < eval_date:
+            continue
+        hh, mm = str(co.get("eval_after_et", "04:00")).split(":")
+        if now_et.time() < time(int(hh), int(mm)):
+            continue
+        trig = co.get("trigger") or {}
+        sym = str(trig.get("symbol", "")).upper()
+        mark = (marks.get(sym) or {}).get("mark")
+        if mark is None:
+            continue
+        co["evaluated_at"] = now
+        co["evaluated_mark"] = float(mark)
+        if float(mark) > float(trig.get("max_price", 0)) + 1e-9:
+            co["status"] = "NOT_TRIGGERED"
+            events.append(
+                f"{now} conditional {co.get('id')} NOT_TRIGGERED: {sym} {float(mark):.4f} > {trig.get('max_price')}"
+            )
+            continue
+        co["status"] = "TRIGGERED"
+        events.append(
+            f"{now} conditional {co.get('id')} TRIGGERED: {sym} {float(mark):.4f} <= {trig.get('max_price')}"
+        )
+        for i, doc in enumerate(co.get("then") or []):
+            d = dict(doc)
+            d.setdefault("id", f"{co.get('id')}-{i + 1}")
+            res = apply_one(state, d, events, now)
+            events.append(f"{now} conditional {co.get('id')} step {i + 1}: {res.get('detail')}")
+
+
+def try_exit_redeploy(
+    state: dict, sym: str, pos: dict, cash: float, events: list, now: str
+) -> bool:
+    """On a full exit of the configured symbol, keep a cash floor and buy SATA with the rest.
+
+    Standing rule (Rodney 2026-11-27): once GDXU closes, keep $50k cash for trading and put
+    the remainder of the proceeds into SATA. Returns True if it queued a SATA buy (the caller
+    then skips the default profit->SATA logic so the same cash is not spent twice).
+    """
+    rule = (state.get("standing_rules") or {}).get("exit_redeploy") or {}
+    if not rule.get("enabled", False):
+        return False
+    if sym != str(rule.get("symbol", "")).upper():
+        return False
+    if float(pos.get("qty") or 0) > 1e-9:
+        return False
+    keep_cash = float(rule.get("keep_cash", 0))
+    remainder = round(float(cash) - keep_cash, 2)
+    if remainder < 1.0:
+        events.append(
+            f"{now} {sym} exit_redeploy: cash ${float(cash):.2f} <= keep ${keep_cash:.2f}; no SATA buy"
+        )
+        return True
+    _queue_sata_buy(
+        state,
+        remainder,
+        "EXIT_REMAINDER_TO_SATA",
+        "Buy ${NOTIONAL} SATA with the exit proceeds above the cash floor "
+        f"(keep ${keep_cash:,.0f} cash). HOLD for daily dividends — do not sell.",
+        events,
+        now,
+    )
+    events.append(
+        f"{now} {sym} exit_redeploy: keep ${keep_cash:,.2f} cash, ${remainder:,.2f} -> SATA"
+    )
+    return True
 
 
 def try_reinvest_dividend_cash(
@@ -1887,6 +2009,8 @@ def main() -> None:
     events = []
     fills = []  # only buy/sell fills — email-worthy
 
+    evaluate_conditional_orders(state, marks, now_et, events, now)
+
     pos_by_sym = {p["symbol"]: p for p in state["positions"]}
     cash = float(state["cash"])
 
@@ -1963,7 +2087,9 @@ def main() -> None:
                 avg_before = basis_before / qty_before if qty_before else 0
                 realized = round(float(ev["proceeds"]) - avg_before * float(ev["qty"]), 2)
                 ev["realized"] = realized
-                if realized > 0:
+                if try_exit_redeploy(state, sym, pos, cash, events, now):
+                    pass
+                elif realized > 0:
                     cash = round(cash + queue_sata_profit_buy(state, realized, events, now), 2)
                 cancel_entry_group(
                     state, order.get("entry_group", ""), events, now, except_ids={order["id"]}
@@ -2028,7 +2154,9 @@ def main() -> None:
                 avg_before = basis_before / qty_before if qty_before else 0
                 realized = round(float(ev["proceeds"]) - avg_before * float(ev["qty"]), 2)
                 ev["realized"] = realized
-                if realized > 0:
+                if try_exit_redeploy(state, sym, pos, cash, events, now):
+                    pass
+                elif realized > 0:
                     cash = round(cash + queue_sata_profit_buy(state, realized, events, now), 2)
                 cancel_entry_group(
                     state, order.get("entry_group", ""), events, now, except_ids={order["id"]}
@@ -2206,6 +2334,12 @@ def main() -> None:
                     ev["realized"] = realized
                     # Skip profit→SATA on explicit redeploy exits (cash needed for other buys).
                     if (
+                        not order.get("skip_profit_to_sata")
+                        and order.get("purpose") != "OVERNIGHT_REDEPLOY"
+                        and try_exit_redeploy(state, sym, pos, cash, events, now)
+                    ):
+                        pass
+                    elif (
                         realized > 0
                         and not order.get("skip_profit_to_sata")
                         and order.get("purpose") != "OVERNIGHT_REDEPLOY"
