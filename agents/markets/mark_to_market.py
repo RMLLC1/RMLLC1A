@@ -71,26 +71,61 @@ def fetch_yahoo(symbol: str) -> dict:
                 last_1m = float(cl)
                 break
     regular = meta.get("regularMarketPrice")
+    fullday = meta.get("fulldayPrice")
     previous = meta.get("previousClose") or meta.get("chartPreviousClose")
-    mark = last_1m if last_1m is not None else regular
-    rtime = last_ts or meta.get("regularMarketTime")
+    regular_ts = meta.get("regularMarketTime")
+    now_ts = int(datetime.now(timezone.utc).timestamp())
+
+    # Prefer the most live print available:
+    # 1) latest 1m bar (pre/post included), 2) fulldayPrice (extended-hours composite),
+    # 3) regularMarketPrice last. Avoid latching overnight regular close when
+    # premarket has already printed a newer fullday/1m level.
+    mark = None
+    mark_source = None
+    rtime = None
+    if last_1m is not None and last_ts is not None:
+        age_1m = now_ts - int(last_ts)
+        if age_1m <= 15 * 60 or fullday is None:
+            mark = float(last_1m)
+            mark_source = "last_1m"
+            rtime = int(last_ts)
+        else:
+            # Stale 1m gap in sparse pre/post — prefer fullday over yesterday's regular.
+            mark = float(fullday)
+            mark_source = "fulldayPrice"
+            rtime = int(last_ts)  # best available clock; still stale-aware below
+    elif fullday is not None:
+        mark = float(fullday)
+        mark_source = "fulldayPrice"
+        rtime = int(last_ts) if last_ts is not None else regular_ts
+    elif regular is not None:
+        mark = float(regular)
+        mark_source = "regularMarketPrice"
+        rtime = regular_ts
+
     age_sec = None
     fresh = True
     if rtime is not None:
-        age_sec = int(datetime.now(timezone.utc).timestamp() - int(rtime))
+        age_sec = int(now_ts - int(rtime))
         # Allow up to ~15 min staleness for 1m polling; crypto usually fresher.
         fresh = age_sec <= 15 * 60
+    # fulldayPrice with no bar clock: treat as fresh during extended hours when Yahoo says so.
+    if mark_source == "fulldayPrice" and last_ts is None and meta.get("hasPrePostMarketData"):
+        fresh = True
+        age_sec = 0
     return {
         "symbol": symbol,
         "yahoo_symbol": yahoo_sym,
         "mark": float(mark) if mark is not None else None,
         "regularMarketPrice": regular,
+        "fulldayPrice": fullday,
         "previousClose": previous,
         "last_1m": last_1m,
-        "regularMarketTime": meta.get("regularMarketTime"),
+        "regularMarketTime": regular_ts,
         "bar_time": last_ts,
         "quote_age_sec": age_sec,
         "fresh": fresh,
+        "mark_source": mark_source,
         "instrumentType": meta.get("instrumentType"),
         "exchangeTimezoneName": meta.get("exchangeTimezoneName"),
         "source": "yahoo_v8_chart_1m",
