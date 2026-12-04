@@ -1,0 +1,12 @@
+{
+  "id": "TO-20261204115517-441d8e",
+  "source": "imessage",
+  "from": "+18173715555",
+  "created": "2026-12-04T11:55:17Z",
+  "status": "PENDING",
+  "action": "BUY_BEST",
+  "symbol": "SATA",
+  "notional": 50000.0,
+  "attach_exits": true,
+  "raw_text": "BUY SATA $50000 BEST"
+}
