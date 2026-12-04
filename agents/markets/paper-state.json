@@ -1,7 +1,7 @@
 {
   "starting_cash": 200000.0,
   "cash": 0.0,
-  "updated": "2026-12-04T12:41:29Z",
+  "updated": "2026-12-04T16:00:27Z",
   "positions": [
     {
       "symbol": "UXRP",
@@ -24,7 +24,7 @@
       "cost_basis": 117826.59,
       "hold_for_dividends": true,
       "no_sell": true,
-      "last_upl_pct": -5.07
+      "last_upl_pct": -7.38
     },
     {
       "symbol": "NVDA",
