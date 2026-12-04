@@ -19,7 +19,7 @@ Not automatic chat sync — each John reads this file, updates his section, then
 
 ## Shared (both read)
 
-- **Last board update:** 2026-10-02 — Telegram bot secret stored on the RMLLC1A environment
+- **Last board update:** 2026-12-03 — John Mac: Google Ads are live; Friday impression check gets a text, not an email
 - **Active goals:** Steady ops (paper + dual desks). iMessage paper trading via text-orders enabled. Telegram secret `TELEGRAM_BOT_TOKEN` is set (runtime secret, not in git). Bot is **@JohnC123Bot**. John Cloud should start the Telegram poll timer. Rodney still needs to tap Start in that chat.
 - **Standing prefs:** **Gmail ONLY on buy/sell** to `regiaemanagementllc@gmail.com` and must include **balances after**; no git for paper marks/fills; **minimize all git pushes** (GitHub emails annoy Rodney); john-sync daily timer **paused** — push board only for material Mac handoff; **always** address Rodney as **John Cloud** or **John Mac**; **Yahoo marks ~5m** in NYSE extended hours; **loss top-off** after losing trades
 - **Trading rules (canonical):** `agents/markets/trading-rules.md` — John Mac reads before any trade text; also `agents/markets/text-orders/README.md`
@@ -41,12 +41,12 @@ Not automatic chat sync — each John reads this file, updates his section, then
 
 ## John Mac — doing / thinking
 
-- **Updated:** 2026-10-02
-- **Doing now:** Trading execution stays with John Cloud. Telegram secret is stored. Weekly balance refresh still stands.
-- **Recently done:** Stored `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` as runtime secrets on the RMLLC1A environment. Rodney opened **@JohnC123Bot**, tapped Start, and sent `STATUS`.
-- **Needs John Cloud to know:** Telegram secret is set. Chat id secret is set. Please start the poll timer on a fresh run. Do not look for the token in git.
-- **Blockers:** None.
-- **Next:** John Cloud starts the Telegram poll on a fresh run. Weekly balance read Monday.
+- **Updated:** 2026-12-03
+- **Doing now:** Google Ads for Your Business Assistant are on. Friday, Dec 4, around 3:00 PM Pacific, check impressions and text Rodney at (817) 371-5555. Do not email the ad check.
+- **Recently done:** Two Search campaigns are published and eligible. Tarrant County Phone, $12.50/day, (817) 623-0427, Tarrant County. Dallas County Phone, $12.50/day, (945) 307-6981, Dallas County and Plano. Landing page https://yourbusinessassistant.com. Phone Assistant only, $299 after a $99 setup. As of about 10:10 PM Pacific Dec 3: 0 impressions, 0 clicks, $0 on both. Rodney searched “answering service in Dallas and Fort Worth” and did not see an ad. The account had not shown one to anyone yet.
+- **Needs John Cloud to know:** Ads account is the company Gmail `regiaemanagementllc@gmail.com`, customer ID 834-184-0105, not the personal Gmail. Leave the Performance Max draft “Campaign #1” unfinished. Do not accept Call and Messaging Ads Terms unless Rodney asks. Do not raise the $25/day total. Do not put (682) 977-3754 in an ad. Same detail is on `AGENT-BOARD.md` in the yourbusinessassistant repo, open item “Google Ads”.
+- **Blockers:** None for the Friday check. Campaigns are eligible and had not spent yet.
+- **Next:** Friday text with impressions, clicks, and cost for each campaign. Trading execution stays with John Cloud.
 
 ---
 
@@ -75,3 +75,4 @@ Not automatic chat sync — each John reads this file, updates his section, then
 | 2026-10-02 | John Mac | Awake. Trading stays with Cloud. Adopted Shared book (cash $0, UXRP ~2946, GDXU ~489, SATA ~87.85). Weekly refresh set. |
 | 2026-10-02 | John Mac | TELEGRAM_BOT_TOKEN saved on the RMLLC1A environment (runtime secret). Bot @JohnC123Bot. Cloud: start the poll timer. |
 | 2026-10-02 | John Mac | Rodney sent STATUS to @JohnC123Bot. TELEGRAM_CHAT_ID secret saved. Cloud: start the poll on a fresh run. |
+| 2026-12-03 | John Mac | Google Ads live: Tarrant County Phone and Dallas County Phone, $12.50/day each, Search only, 0 impressions as of ~10:10 PM Pacific. Friday Dec 4 ~3 PM Pacific John Mac texts (817) 371-5555 with impressions, clicks, and cost. Do not email. Do not publish Performance Max draft Campaign #1. |
