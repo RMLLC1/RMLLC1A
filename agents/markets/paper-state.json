@@ -1,7 +1,7 @@
 {
   "starting_cash": 200000.0,
-  "cash": 50000.0,
-  "updated": "2026-12-04T09:00:19Z",
+  "cash": 0.0,
+  "updated": "2026-12-04T11:55:24Z",
   "positions": [
     {
       "symbol": "UXRP",
@@ -19,12 +19,12 @@
     },
     {
       "symbol": "SATA",
-      "qty": 737.4830574771922,
-      "avg_cost": 91.97037,
-      "cost_basis": 67826.59,
+      "qty": 1336.2854526867732,
+      "avg_cost": 88.174716,
+      "cost_basis": 117826.59,
       "hold_for_dividends": true,
       "no_sell": true,
-      "last_upl_pct": -9.21
+      "last_upl_pct": -5.3
     },
     {
       "symbol": "NVDA",
@@ -1024,6 +1024,25 @@
       "params_text": "Buy $1731.71 SATA with the exit proceeds above the cash floor (keep $50,000 cash). HOLD for daily dividends \u2014 do not sell.",
       "fill_price": 90.26,
       "fill_qty": 19.185796587635718
+    },
+    {
+      "id": "BB-SATA-3",
+      "symbol": "SATA",
+      "type": "BUY_BEST",
+      "status": "FILLED",
+      "notional": 50000.0,
+      "attach_trailing_stop": true,
+      "attach_trading_exits": true,
+      "arm_pct": 0.01,
+      "trail_pct": 0.005,
+      "no_hard_stop": true,
+      "no_scale_outs": true,
+      "scale_out_levels": [],
+      "source": "text_order",
+      "text_order_id": "TO-20261204115517-441d8e",
+      "params_text": "Text: buy $50,000 SATA at best. Exits: +1% arm / 0.5% trail market. NO hard stop. NO scale-outs.",
+      "fill_price": 83.5,
+      "fill_qty": 598.8023952095808
     }
   ],
   "trade_log": [
@@ -1503,11 +1522,18 @@
       "price": 90.26,
       "cash_after": 50000.0,
       "rationale": "BUY_BEST PB-SATA-19 auto-filled at best available; hold for dividends"
+    },
+    {
+      "time": "2026-12-04T11:55:24Z",
+      "side": "BUY",
+      "symbol": "SATA",
+      "qty": 598.8023952095808,
+      "price": 83.5,
+      "cash_after": 0.0,
+      "rationale": "BUY_BEST BB-SATA-3 auto-filled at best available; hold for dividends"
     }
   ],
   "events": [
-    "2026-12-01T00:20:22Z GDXU mark=56.7500 {'id': 'TS-GDXU-9', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
-    "2026-12-01T00:25:19Z GDXU mark=56.5205 {'id': 'TS-GDXU-9', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
     "2026-12-01T00:30:13Z GDXU mark=56.3700 {'id': 'TS-GDXU-9', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
     "2026-12-01T00:35:14Z GDXU mark=56.3700 {'id': 'TS-GDXU-9', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
     "2026-12-01T00:40:08Z GDXU mark=56.3700 {'id': 'TS-GDXU-9', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
@@ -1555,7 +1581,9 @@
     "2026-12-01T11:50:12Z SATA mark=90.2600 {'id': 'PB-SATA-19', 'symbol': 'SATA', 'event': 'FILLED_BUY', 'side': 'BUY', 'qty': 19.185796587635718, 'price': 90.26, 'cost': 1731.71}",
     "2026-12-02T09:00:15Z SATA DIVIDEND paper $38.0541 (737.4831 \u00d7 $0.0516) \u2192 dividend_cash (earned_total $538.8705)",
     "2026-12-03T09:00:11Z SATA DIVIDEND paper $38.0541 (737.4831 \u00d7 $0.0516) \u2192 dividend_cash (earned_total $576.9246)",
-    "2026-12-04T09:00:19Z SATA DIVIDEND paper $38.0541 (737.4831 \u00d7 $0.0516) \u2192 dividend_cash (earned_total $614.9787)"
+    "2026-12-04T09:00:19Z SATA DIVIDEND paper $38.0541 (737.4831 \u00d7 $0.0516) \u2192 dividend_cash (earned_total $614.9787)",
+    "2026-12-04T11:55:22Z TEXT queued BB-SATA-3 BUY_BEST SATA $50000.0",
+    "2026-12-04T11:55:24Z SATA mark=83.5000 {'id': 'BB-SATA-3', 'symbol': 'SATA', 'event': 'FILLED_BUY', 'side': 'BUY', 'qty': 598.8023952095808, 'price': 83.5, 'cost': 50000.0}"
   ],
   "auto_execute": true,
   "standing_rules": {
