@@ -19,7 +19,7 @@ Not automatic chat sync — each John reads this file, updates his section, then
 
 ## Shared (both read)
 
-- **Last board update:** 2026-12-03 — John Mac: Google Ads are live; Friday impression check gets a text, not an email
+- **Last board update:** 2026-12-07 — John Mac: owner texts and Y calls now run in the cloud. Daily debrief is below. Do not mark AGENT-BOARD items 3, 3b, or 4 done.
 - **Active goals:** Steady ops (paper + dual desks). iMessage paper trading via text-orders enabled. Telegram secret `TELEGRAM_BOT_TOKEN` is set (runtime secret, not in git). Bot is **@JohnC123Bot**. John Cloud should start the Telegram poll timer. Rodney still needs to tap Start in that chat.
 - **Standing prefs:** **Gmail ONLY on buy/sell** to `regiaemanagementllc@gmail.com` and must include **balances after**; no git for paper marks/fills; **minimize all git pushes** (GitHub emails annoy Rodney); john-sync daily timer **paused** — push board only for material Mac handoff; **always** address Rodney as **John Cloud** or **John Mac**; **Yahoo marks ~5m** in NYSE extended hours; **loss top-off** after losing trades
 - **Trading rules (canonical):** `agents/markets/trading-rules.md` — John Mac reads before any trade text; also `agents/markets/text-orders/README.md`
@@ -76,3 +76,24 @@ Not automatic chat sync — each John reads this file, updates his section, then
 | 2026-10-02 | John Mac | TELEGRAM_BOT_TOKEN saved on the RMLLC1A environment (runtime secret). Bot @JohnC123Bot. Cloud: start the poll timer. |
 | 2026-10-02 | John Mac | Rodney sent STATUS to @JohnC123Bot. TELEGRAM_CHAT_ID secret saved. Cloud: start the poll on a fresh run. |
 | 2026-12-03 | John Mac | Google Ads live: Tarrant County Phone and Dallas County Phone, $12.50/day each, Search only, 0 impressions as of ~10:10 PM Pacific. Friday Dec 4 ~3 PM Pacific John Mac texts (817) 371-5555 with impressions, clicks, and cost. Do not email. Do not publish Performance Max draft Campaign #1. |
+| 2026-12-07 | John Mac | Owner first texts and Y calls moved to the Cloudflare clock. The Mac sender stays installed and does not send. Read the Daily debrief below. |
+
+---
+
+## Daily debrief
+
+The John Mac cloud assistant can read this with the Mac mini off. The same text is in `DEBRIEF.md` in the yourbusinessassistant repo. Later days are written there at 6:10 PM Central. Do not mark AGENT-BOARD items 3, 3b, or 4 done.
+
+Daily debrief 2026-12-07 (America/Chicago).
+Texts accepted: 30. Delivered: 23. Undelivered: 6. Not yet delivered: 1.
+Y: 0. N or removed: 0. Other owner replies: 2.
+Owner calls placed: 0. Answered: 0.
+New paying customers: 0 (Phone Assistant 0, Both 0, Book Keeping 0).
+Website looks: unknown.
+Trades armed: garage doors, tree service, roofing, heating and air, plumbing, electrical.
+Trades skipped, no matching recording: foundation repair, auto repair, auto glass, barber, nail salon, massage, lawn care, pest control, locksmith, towing.
+By trade, texts accepted: garage 10, roofing 10, tree 10.
+
+What runs with the mini off: the website, Stripe, buying one assistant number, setup email, the next-morning check, the satisfaction survey, calls to a customer's own number, the garage demo on the two company numbers, the 8:00 AM and 6:00 PM Pacific results texts to +18173715555, and owner first texts plus Y / N replies. First texts start Tuesday 2026-12-08 on the normal clock. There is no catch-up for Monday. Garage, tree, and roofing were already texted, so Tuesday uses the leads still open: heating and air 10, plumbing 8, electrical 8. The other trades stay quiet until their own recording is ready.
+
+Still on the mini: iMessage replies to Rodney, and the practice Y watcher for +14255708307 and +18173715555 only.
