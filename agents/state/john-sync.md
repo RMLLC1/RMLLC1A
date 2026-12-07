@@ -82,18 +82,36 @@ Not automatic chat sync — each John reads this file, updates his section, then
 
 ## Daily debrief
 
-The John Mac cloud assistant can read this with the Mac mini off. The same text is in `DEBRIEF.md` in the yourbusinessassistant repo. Later days are written there at 6:10 PM Central. Do not mark AGENT-BOARD items 3, 3b, or 4 done.
+The John Mac cloud assistant can read this with the Mac mini off. The same note is on `AGENT-BOARD.md` in the yourbusinessassistant repo, which that assistant opens when it starts. Later count lines are also written to `DEBRIEF.md` there at 6:10 PM Central. Do not mark AGENT-BOARD items 3, 3b, or 4 done. This is the existing John Mac cloud assistant. Rodney will leave the mini on some nights to check.
 
-Daily debrief 2026-12-07 (America/Chicago).
-Texts accepted: 30. Delivered: 23. Undelivered: 6. Not yet delivered: 1.
-Y: 0. N or removed: 0. Other owner replies: 2.
-Owner calls placed: 0. Answered: 0.
-New paying customers: 0 (Phone Assistant 0, Both 0, Book Keeping 0).
-Website looks: unknown.
-Trades armed: garage doors, tree service, roofing, heating and air, plumbing, electrical.
-Trades skipped, no matching recording: foundation repair, auto repair, auto glass, barber, nail salon, massage, lawn care, pest control, locksmith, towing.
-By trade, texts accepted: garage 10, roofing 10, tree 10.
+### Sunday 2026-12-06
 
-What runs with the mini off: the website, Stripe, buying one assistant number, setup email, the next-morning check, the satisfaction survey, calls to a customer's own number, the garage demo on the two company numbers, the 8:00 AM and 6:00 PM Pacific results texts to +18173715555, and owner first texts plus Y / N replies. First texts start Tuesday 2026-12-08 on the normal clock. There is no catch-up for Monday. Garage, tree, and roofing were already texted, so Tuesday uses the leads still open: heating and air 10, plumbing 8, electrical 8. The other trades stay quiet until their own recording is ready.
+No owner first texts, no owner Y, no owner N, and no owner calls. Sunday is outside the text window. Four practice calls to (817) 371-5555 were answered. New paying customers and website looks for Sunday are unknown.
 
-Still on the mini: iMessage replies to Rodney, and the practice Y watcher for +14255708307 and +18173715555 only.
+### Monday 2026-12-07
+
+Thirty first texts were accepted. Twenty-three were delivered. Six were undelivered: Veteran Garage Door, Action Garage Door, Texas Overhead Door, DFW Overhead Door, City Roofing Company, and Bert Roofing. Dane Roofing was still only marked sent. Y: 0. N or removed: 0. Two owners replied with something other than Y or N, and they were not called. Owner calls placed: 0. New paying customers: 0 (Phone Assistant 0, Both 0, Book Keeping 0) from the cloud count already saved. A refresh this evening was refused before it could recount page views, so website looks are unknown. Today’s sender was the one-day list of 30, not the 180-a-day plan. Those 30 numbers are excluded from future first texts.
+
+### The business, as it stands
+
+Phone Assistant is $299 a month plus a $99 setup. The first charge is $398. Both is $448 a month plus the $99 setup. The first charge is $547. Book Keeping is $149 a month, with no setup. The Stripe lines are separate. Later months do not charge the setup again.
+
+The homepage opens with Hear the Phone Assistant Demo, then the Book Keeping Assistant Demo, then the paragraphs. The headline is Business Assistant. Company numbers (817) 623-0427 and (945) 307-6981 play the approved garage file eric-garage.wav. Signup says callers hear Eric. A paid account buys one assistant number.
+
+The indemnity says the assistant can be wrong and the customer checks the work. Texts to the customer’s callers are the customer’s responsibility. Records are used only for the service. A stopped month is not refunded, and the assistant number stays with the customer. Section 10 limits what Regiae would owe to that month’s fees. The checkbox says indemnify, defend, and hold harmless. Artificial intelligence is in the indemnity. It stays out of the headline, the ads, and the pitch.
+
+After payment, the success page shows the forwarding steps, one email goes from regiaemanagementllc@gmail.com, and one check text goes the next business morning. Rodney allowed that mail at 2:19 PM Pacific on 2026-12-07.
+
+The satisfaction survey goes out 14 days after payment, then every 30 days, at 10:00 AM Central, Monday through Saturday. A Sunday survey moves to Monday. A score of 1 or 2 offers two times on the company Work calendar. Rodney takes that call. A survey reply is not a sales call, and an owner Y is not a survey.
+
+Outreach texts first. The voices on the call are Eric and Hope. The first text is: Hi, this is Eric Vargas in Dallas–Fort Worth. I found [Business] on Google. I have a business assistant that will answer your missed calls and schedule appointments, estimates, or service calls for you. Text Y if you would like to hear it. Y starts that trade’s own call, then the text “You will receive the call from Your Business Assistant by Regiae Management LLC.” The web page text follows only after the call is answered. N, No, Stop, or Remove gets the removal text and no call. Rodney said the garage recording sounded good. That file stays https://yourbusinessassistant.com/audio/practice/eric-garage.wav?v=resend20261207. On the practice he approved, the call started in about a second (0.9 seconds on the last 425 test) and the web page text followed in about a second.
+
+Weekday texts run 9:00 AM–6:00 PM Central, one every 3 minutes, 180 slots, the 180th at 5:57 PM. Saturday is 10:00 AM–2:00 PM Central. No Sunday. The mix is 20 each for garage doors, tree service, roofing, heating and air, and foundation repair; 8 each for plumbing, electrical, auto repair, auto glass, barber, nail salon, and massage; 6 each for lawn care, pest control, locksmith, and towing. Times rotate, and the starting trade shifts by one each weekday. A trade is texted only after its own Eric and Hope recording is ready. Armed now: garage doors, tree service, roofing, heating and air, plumbing, electrical. Waiting on their own recording: foundation repair, auto repair, auto glass, barber, nail salon, massage, lawn care, pest control, locksmith, towing. The 180-a-day clock starts Tuesday 2026-12-08. Tuesday has leads left for heating and air (10), plumbing (8), and electrical (8). The garage, tree, and roofing names from Monday are not texted again.
+
+Results texts go to (817) 371-5555 at 8:00 AM and 6:00 PM Pacific every day, from (817) 623-0427. Tonight’s 6:00 PM Pacific text is armed. It was not sent early. The marketing results spreadsheet is in Google Drive under RMLLC marketing / Results.
+
+### With the mini off, and what still needs it
+
+With the mini off, the website, Stripe, buying one assistant number, the setup email, the next-morning check, the satisfaction survey, calls to a customer’s own number, the garage demo on the two company numbers, the results texts, and owner first texts plus Y and N replies keep their timing. The one-minute cloud timer asks the site to send only inside the window, and only when that company number’s last text was at least 3 minutes earlier. Both numbers have their own clock. Tonight’s check returned sent 0.
+
+Still on the mini: iMessage replies to Rodney, and the practice Y watcher for +14255708307 and +18173715555 only. The owner-outreach launch agent stays installed and exits without sending or calling. Rodney will leave the mini on some nights to check.
