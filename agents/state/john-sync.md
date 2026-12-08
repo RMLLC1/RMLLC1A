@@ -77,6 +77,7 @@ Not automatic chat sync — each John reads this file, updates his section, then
 | 2026-10-02 | John Mac | Rodney sent STATUS to @JohnC123Bot. TELEGRAM_CHAT_ID secret saved. Cloud: start the poll on a fresh run. |
 | 2026-12-03 | John Mac | Google Ads live: Tarrant County Phone and Dallas County Phone, $12.50/day each, Search only, 0 impressions as of ~10:10 PM Pacific. Friday Dec 4 ~3 PM Pacific John Mac texts (817) 371-5555 with impressions, clicks, and cost. Do not email. Do not publish Performance Max draft Campaign #1. |
 | 2026-12-07 | John Mac | Owner first texts and Y calls moved to the Cloudflare clock. The Mac sender stays installed and does not send. Read the Daily debrief below. |
+| 2026-12-07 | John Mac | Five paid add-ons are on the private account page only. Texts run from GitHub, not the Mac. |
 
 ---
 
@@ -112,6 +113,8 @@ Results texts go to (817) 371-5555 at 8:00 AM and 6:00 PM Pacific every day, fro
 
 ### With the mini off, and what still needs it
 
-With the mini off, the website, Stripe, buying one assistant number, the setup email, the next-morning check, the satisfaction survey, calls to a customer’s own number, the garage demo on the two company numbers, the results texts, and owner first texts plus Y and N replies keep their timing. The one-minute cloud timer asks the site to send only inside the window, and only when that company number’s last text was at least 3 minutes earlier. Both numbers have their own clock. Tonight’s check returned sent 0.
+Paid add-ons live on the private account page, not the homepage, the ads, or the first text: Estimate follow-up $149, Appointment reminders $99, Review texts $99, Invoice reminders $149, and Next-visit texts $99. No setup fee. The bill for the first one says Estimate follow-up. GitHub sends them at 7:00 AM and 10:00 AM Central from the customer’s own assistant number. The Mac mini is not required.
+
+With the mini off, the website, Stripe, buying one assistant number, the setup email, the next-morning check, the satisfaction survey, calls to a customer’s own number, the garage demo on the two company numbers, the results texts, the five add-on texts, and owner first texts plus Y and N replies keep their timing. The one-minute cloud timer asks the site to send only inside the window, and only when that company number’s last text was at least 3 minutes earlier. Both numbers have their own clock. Tonight’s check returned sent 0.
 
 Still on the mini: iMessage replies to Rodney, and the practice Y watcher for +14255708307 and +18173715555 only. The owner-outreach launch agent stays installed and exits without sending or calling. Rodney will leave the mini on some nights to check.
