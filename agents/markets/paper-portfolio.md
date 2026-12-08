@@ -1,6 +1,6 @@
 # Paper portfolio (SIMULATED — not real money)
 
-**Updated:** 2026-12-08T09:00:12Z  
+**Updated:** 2026-12-08T16:00:18Z  
 **Base currency:** USD  
 **Starting cash:** 200,000.00  
 **Cash:** 0.00  
@@ -21,20 +21,20 @@
 - **Hold for daily dividends — do not sell** income SATA unless Rodney overrides.
 
 **Marks:**
-- BTC-USD: **$47783.6289** (yahoo_v8_chart_1m)
-- GDXU: **$67.9000** (yahoo_v8_chart_1m)
-- MRVL: **$151.1600** (yahoo_v8_chart_1m)
-- NVDA: **$133.4881** (yahoo_v8_chart_1m)
-- SATA: **$75.5800** (yahoo_v8_chart_1m)
-- SOL-USD: **$59.8600** (yahoo_v8_chart_1m)
-- UXRP: **$4.2400** (yahoo_v8_chart_1m)
-- XRP-USD: **$0.7933** (yahoo_v8_chart_1m)
+- BTC-USD: **$46344.3711** (yahoo_v8_chart_1m)
+- GDXU: **$65.3200** (yahoo_v8_chart_1m)
+- MRVL: **$144.7700** (yahoo_v8_chart_1m)
+- NVDA: **$129.8200** (yahoo_v8_chart_1m)
+- SATA: **$70.6000** (yahoo_v8_chart_1m)
+- SOL-USD: **$58.6700** (yahoo_v8_chart_1m)
+- UXRP: **$4.2348** (yahoo_v8_chart_1m)
+- XRP-USD: **$0.7836** (yahoo_v8_chart_1m)
 
 ## Positions
 
 | Symbol | Side | Qty | Avg cost | Cost basis | Mark | UPL |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| SATA | LONG | 1336.2855 | 88.1747 | 117,826.59 | 75.5800 | -16,830.14 |
+| SATA | LONG | 1336.2855 | 88.1747 | 117,826.59 | 70.6000 | -23,484.84 |
 
 ## Open orders (PAPER)
 
