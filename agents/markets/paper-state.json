@@ -1,7 +1,7 @@
 {
   "starting_cash": 200000.0,
   "cash": 0.0,
-  "updated": "2026-12-07T09:03:02Z",
+  "updated": "2026-12-08T09:00:12Z",
   "positions": [
     {
       "symbol": "UXRP",
@@ -24,7 +24,7 @@
       "cost_basis": 117826.59,
       "hold_for_dividends": true,
       "no_sell": true,
-      "last_upl_pct": -5.98
+      "last_upl_pct": -14.28
     },
     {
       "symbol": "NVDA",
@@ -1534,7 +1534,6 @@
     }
   ],
   "events": [
-    "2026-12-01T00:35:14Z GDXU mark=56.3700 {'id': 'TS-GDXU-9', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
     "2026-12-01T00:40:08Z GDXU mark=56.3700 {'id': 'TS-GDXU-9', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
     "2026-12-01T00:45:13Z GDXU mark=56.8657 {'id': 'TS-GDXU-9', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
     "2026-12-01T00:50:21Z GDXU mark=56.3466 {'id': 'TS-GDXU-9', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
@@ -1583,7 +1582,8 @@
     "2026-12-04T09:00:19Z SATA DIVIDEND paper $38.0541 (737.4831 \u00d7 $0.0516) \u2192 dividend_cash (earned_total $614.9787)",
     "2026-12-04T11:55:22Z TEXT queued BB-SATA-3 BUY_BEST SATA $50000.0",
     "2026-12-04T11:55:24Z SATA mark=83.5000 {'id': 'BB-SATA-3', 'symbol': 'SATA', 'event': 'FILLED_BUY', 'side': 'BUY', 'qty': 598.8023952095808, 'price': 83.5, 'cost': 50000.0}",
-    "2026-12-07T09:03:02Z SATA DIVIDEND paper $68.9523 (1336.2855 \u00d7 $0.0516) \u2192 dividend_cash (earned_total $683.9310)"
+    "2026-12-07T09:03:02Z SATA DIVIDEND paper $68.9523 (1336.2855 \u00d7 $0.0516) \u2192 dividend_cash (earned_total $683.9310)",
+    "2026-12-08T09:00:12Z SATA DIVIDEND paper $68.9523 (1336.2855 \u00d7 $0.0516) \u2192 dividend_cash (earned_total $752.8833)"
   ],
   "auto_execute": true,
   "standing_rules": {
@@ -1656,8 +1656,8 @@
       "note": "Rodney 2026-11-27: once the GDXU trade closes, keep $50k cash for trading and buy SATA with the remainder of the proceeds."
     }
   },
-  "dividend_cash": 284.7306,
-  "last_sata_dividend_day": "2026-12-07",
+  "dividend_cash": 353.6829,
+  "last_sata_dividend_day": "2026-12-08",
   "dividend_log": [
     {
       "date": "2026-11-03",
@@ -1827,13 +1827,21 @@
       "per_share": 0.0516,
       "amount": 68.9523,
       "earned_total_after": 683.931
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "SATA",
+      "qty": 1336.2854526867732,
+      "per_share": 0.0516,
+      "amount": 68.9523,
+      "earned_total_after": 752.8833
     }
   ],
   "restore_note": {
     "source": "bc-a5e8f5ec John Cloud Telegram poll Oct 29 balances + Oct 28 SO-29 fill",
     "wrong_book_backup": "/tmp/paper-state-WRONG-sept28-backup.json"
   },
-  "dividends_earned_total": 683.931,
+  "dividends_earned_total": 752.8833,
   "pending_sata_buyback": {
     "id": "SATA-BUYBACK-FROM-GDXU-20261116",
     "status": "COMPLETED",
