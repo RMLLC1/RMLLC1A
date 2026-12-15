@@ -1,0 +1,17 @@
+{
+  "id": "TO-20261215160104-29332c",
+  "source": "imessage",
+  "from": "+18173715555",
+  "created": "2026-12-15T16:01:04Z",
+  "status": "APPLIED",
+  "action": "BUY_BEST",
+  "symbol": "SATA",
+  "notional": 33310.9,
+  "attach_exits": true,
+  "raw_text": "BUY SATA $33310.90 BEST",
+  "applied_at": "2026-12-15T16:01:04Z",
+  "apply_result": {
+    "ok": true,
+    "detail": "queued BB-SATA-4"
+  }
+}

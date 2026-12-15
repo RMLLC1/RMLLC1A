@@ -75,7 +75,8 @@ def save_json(path: Path, obj) -> None:
 
 def ensure_sleeve(paper: dict) -> dict:
     sleeve = load_json(SLEEVE_PATH, None)
-    if sleeve and sleeve.get("status") == "ACTIVE":
+    if sleeve and sleeve.get("status") in {"ACTIVE", "FLAT"}:
+        # FLAT = liquidated per Rodney; do not auto-refund from MAIN cash.
         return sleeve
 
     cash = float(paper.get("cash") or 0)

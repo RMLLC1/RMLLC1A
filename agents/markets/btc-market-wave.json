@@ -1,18 +1,18 @@
 {
-  "status": "ACTIVE",
+  "status": "FLAT",
   "name": "BTC Market Wave paper sleeve",
   "created": "2026-11-10T19:16:09Z",
   "symbol": "BTC-USD",
   "allocation": 50000.0,
   "cash": 0.0,
-  "qty": 0.7419339418338163,
-  "avg_cost": 67391.4444,
-  "cost_basis": 50000.0,
+  "qty": 0.0,
+  "avg_cost": 0.0,
+  "cost_basis": 0.0,
   "clip": 500.0,
   "sma_days": 20,
   "band_pct": 0.04,
   "sell_above_cost_basis": true,
-  "last_action_day": "2026-11-14",
+  "last_action_day": "2026-12-15",
   "trades": [
     {
       "time": "2026-11-10T19:16:09Z",
@@ -124,6 +124,16 @@
       "kind": "CAPITAL_TOPUP_DCA",
       "spot": 67217.64,
       "note": "Rodney: add $40k capital + buy $40k BTC best / DCA entire position"
+    },
+    {
+      "time": "2026-12-15T16:00:58Z",
+      "side": "SELL",
+      "kind": "RODNEY_LIQUIDATE_ALL",
+      "qty": 0.7419339418338163,
+      "price": 44897.39,
+      "notional": 33310.8975,
+      "realized_pnl": -16689.1025,
+      "note": "Rodney Telegram: sell all BTC at best \u2192 buy SATA with proceeds"
     }
   ],
   "events": [
@@ -134,32 +144,34 @@
     "2026-11-14T00:00:19Z BUY {'side': 'BUY', 'qty': 0.007323704416662938, 'price': 68271.4609375, 'notional': 500.0}",
     "2026-11-14T03:35:20Z SUPPORT_BUY {'side': 'BUY', 'qty': 0.05615927188830086, 'price': 66774.37, 'notional': 3750.0, 'kind': 'SUPPORT', 'support_level': 67000.0, 'support_fraction': 0.5}",
     "2026-11-14T05:05:16Z SUPPORT_BUY {'side': 'BUY', 'qty': 0.055994193327493016, 'price': 66971.23, 'notional': 3750.0, 'kind': 'SUPPORT', 'support_level': 67000.0, 'support_fraction': 1.0}",
-    "2026-11-14T08:11:00Z BUY_TOPUP {'side': 'BUY', 'qty': 0.5950818862429564, 'price': 67217.64, 'notional': 40000.0, 'kind': 'CAPITAL_TOPUP_DCA'}"
+    "2026-11-14T08:11:00Z BUY_TOPUP {'side': 'BUY', 'qty': 0.5950818862429564, 'price': 67217.64, 'notional': 40000.0, 'kind': 'CAPITAL_TOPUP_DCA'}",
+    "2026-12-15T16:00:58Z RODNEY_LIQUIDATE_ALL SELL 0.741934 BTC @ $44897.39 \u2192 $33310.90 (realized $-16689.10)"
   ],
   "note": "Arch Public Market Wave proxy: buy below 20d SMA\u22124%, sell above 20d SMA+4%, ignore mid-band. $500 clips. Sell only above avg cost. Once at live spot <= $67k, buy 50% of remaining sleeve cash (24/7 poll check).",
   "last_mark": {
     "ok": true,
     "action": "HOLD",
     "zone": "BELOW",
-    "mark": 66959.09,
-    "spot": 66959.09,
-    "sma20": 75932.19,
-    "lower": 72894.9,
-    "upper": 78969.48,
+    "mark": 44938.51,
+    "spot": 44938.67,
+    "sma20": 51498.24,
+    "lower": 49438.31,
+    "upper": 53558.17,
     "cash": 0.0,
-    "qty": 0.7419339418338163,
-    "avg_cost": 67391.4444,
-    "equity": 49679.22,
-    "pnl": 39679.22,
+    "qty": 0.0,
+    "avg_cost": 0.0,
+    "equity": 0.0,
+    "pnl": -10000.0,
     "fill": null,
     "support_level": 67000.0,
     "support_buy_fraction": 1.0,
     "support_buy_fired": true,
-    "updated": "2026-11-14T08:55:10Z"
+    "updated": "2026-12-15T16:05:36Z"
   },
   "support_level": 67000.0,
   "support_buy_fraction": 1.0,
   "support_buy_fired": true,
   "support_buy_note": "Rodney 2026-11-14: buy remaining sleeve cash at $67k (second tranche)",
-  "support_buy_filled_at": "2026-11-14T05:05:16Z"
+  "support_buy_filled_at": "2026-11-14T05:05:16Z",
+  "flat_note": "Liquidated 2026-12-15T16:00:58Z per Rodney; $33310.90 moved to MAIN trading cash for SATA buy"
 }
