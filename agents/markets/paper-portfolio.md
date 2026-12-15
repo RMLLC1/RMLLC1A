@@ -1,11 +1,11 @@
 # Paper portfolio (SIMULATED — not real money)
 
-**Updated:** 2026-12-14T16:00:26Z  
+**Updated:** 2026-12-15T16:01:14Z  
 **Base currency:** USD  
 **Starting cash:** 200,000.00  
 **Cash:** 0.00  
-**Dividend cash (SATA collected):** 629.4921  
-**Dividends earned total (running):** 1,028.6925  
+**Dividend cash (SATA collected):** 698.4444  
+**Dividends earned total (running):** 1,097.6448  
 **Mode:** PAPER only — **auto-execute** open buy/sell orders on each poll  
 **Price feed:** Yahoo Finance v8 1m chart (near-live poll; premarket + regular; may lag)  
 **Notify:** Gmail + Telegram on buy/sell fills (with balances) — never on mark/price updates  
@@ -21,20 +21,20 @@
 - **Hold for daily dividends — do not sell** income SATA unless Rodney overrides.
 
 **Marks:**
-- BTC-USD: **$46969.8516** (yahoo_v8_chart_1m)
-- GDXU: **$52.9200** (yahoo_v8_chart_1m)
-- MRVL: **$155.5550** (yahoo_v8_chart_1m)
-- NVDA: **$127.8050** (yahoo_v8_chart_1m)
-- SATA: **$70.3400** (yahoo_v8_chart_1m)
-- SOL-USD: **$57.5500** (yahoo_v8_chart_1m)
-- UXRP: **$4.0900** (yahoo_v8_chart_1m)
-- XRP-USD: **$0.7734** (yahoo_v8_chart_1m)
+- BTC-USD: **$44803.3008** (yahoo_v8_chart_1m)
+- GDXU: **$52.8000** (yahoo_v8_chart_1m)
+- MRVL: **$151.3850** (yahoo_v8_chart_1m)
+- NVDA: **$120.7650** (yahoo_v8_chart_1m)
+- SATA: **$68.2500** (yahoo_v8_chart_1m)
+- SOL-USD: **$55.1300** (yahoo_v8_chart_1m)
+- UXRP: **$3.7700** (yahoo_v8_chart_1m)
+- XRP-USD: **$0.7413** (yahoo_v8_chart_1m)
 
 ## Positions
 
 | Symbol | Side | Qty | Avg cost | Cost basis | Mark | UPL |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| SATA | LONG | 1336.2855 | 88.1747 | 117,826.59 | 70.3400 | -23,832.28 |
+| SATA | LONG | 1824.3572 | 82.8442 | 151,137.49 | 68.2500 | -26,625.11 |
 
 ## Open orders (PAPER)
 
@@ -47,8 +47,6 @@
 
 ## Trade log (buys/sells)
 
-- 2026-11-23T14:10:20Z **SELL_MARKET** SOL qty=667.3785534170665 @ $75.47000122070312 → cash $50367.06
-- 2026-11-23T14:10:20Z **BUY** SATA qty=5.294893284165829 @ $89.49 → cash $50000.0
 - 2026-11-23T16:36:15Z **SELL** SATA qty=522.6383557701675 @ $90.4000015258789 → cash $97246.51
 - 2026-11-23T16:36:23Z **BUY** GDXU qty=1993.9821424487884 @ $48.77000045776367 → cash $0.0
 - 2026-11-27T17:00:56Z **SELL_MARKET** GDXU qty=1993.9821424487884 @ $57.72999954223633 → cash $115112.59
@@ -59,21 +57,23 @@
 - 2026-12-01T11:50:12Z **SELL_MARKET** GDXU qty=832.23478341922 @ $62.16 → cash $51731.71
 - 2026-12-01T11:50:12Z **BUY** SATA qty=19.185796587635718 @ $90.26 → cash $50000.0
 - 2026-12-04T11:55:24Z **BUY** SATA qty=598.8023952095808 @ $83.5 → cash $0.0
+- 2026-12-15T16:00:58Z **SELL** BTC-USD qty=0.7419339418338163 @ $44897.39 → cash $None
+- 2026-12-15T16:01:14Z **BUY** SATA qty=488.0717948717949 @ $68.25 → cash $0.0
 
 ## Recent events
 
-- 2026-12-01T11:50:12Z SATA mark=90.2600 {'id': 'PB-SATA-19', 'symbol': 'SATA', 'event': 'FILLED_BUY', 'side': 'BUY', 'qty': 19.185796587635718, 'price': 90.26, 'cost': 1731.71}
-- 2026-12-02T09:00:15Z SATA DIVIDEND paper $38.0541 (737.4831 × $0.0516) → dividend_cash (earned_total $538.8705)
-- 2026-12-03T09:00:11Z SATA DIVIDEND paper $38.0541 (737.4831 × $0.0516) → dividend_cash (earned_total $576.9246)
-- 2026-12-04T09:00:19Z SATA DIVIDEND paper $38.0541 (737.4831 × $0.0516) → dividend_cash (earned_total $614.9787)
-- 2026-12-04T11:55:22Z TEXT queued BB-SATA-3 BUY_BEST SATA $50000.0
-- 2026-12-04T11:55:24Z SATA mark=83.5000 {'id': 'BB-SATA-3', 'symbol': 'SATA', 'event': 'FILLED_BUY', 'side': 'BUY', 'qty': 598.8023952095808, 'price': 83.5, 'cost': 50000.0}
 - 2026-12-07T09:03:02Z SATA DIVIDEND paper $68.9523 (1336.2855 × $0.0516) → dividend_cash (earned_total $683.9310)
 - 2026-12-08T09:00:12Z SATA DIVIDEND paper $68.9523 (1336.2855 × $0.0516) → dividend_cash (earned_total $752.8833)
 - 2026-12-09T16:00:36Z SATA DIVIDEND paper $68.9523 (1336.2855 × $0.0516) → dividend_cash (earned_total $821.8356)
 - 2026-12-10T16:00:19Z SATA DIVIDEND paper $68.9523 (1336.2855 × $0.0516) → dividend_cash (earned_total $890.7879)
 - 2026-12-11T16:00:16Z SATA DIVIDEND paper $68.9523 (1336.2855 × $0.0516) → dividend_cash (earned_total $959.7402)
 - 2026-12-14T16:00:26Z SATA DIVIDEND paper $68.9523 (1336.2855 × $0.0516) → dividend_cash (earned_total $1028.6925)
+- 2026-12-15T16:00:31Z SATA DIVIDEND paper $68.9523 (1336.2855 × $0.0516) → dividend_cash (earned_total $1097.6448)
+- {'time': '2026-12-15T16:00:58Z', 'kind': 'BTC_SLEEVE_LIQUIDATE_TO_MAIN', 'btc_qty_sold': 0.7419339418338163, 'btc_fill': 44897.39, 'proceeds': 33310.8975, 'realized_pnl': -16689.1025, 'detail': 'Rodney: sell all BTC at best; transfer sleeve cash to MAIN for SATA buy at best'}
+- 2026-12-15T16:01:04Z TEXT queued BB-SATA-4 BUY_BEST SATA $33310.9
+- 2026-12-15T16:01:07Z SATA mark=68.2500 {'id': 'BB-SATA-4', 'symbol': 'SATA', 'event': 'BUY_BLOCKED_CASH'}
+- 2026-12-15T16:01:07Z SATA mark=68.2500 {'id': 'BB-SATA-4', 'symbol': 'SATA', 'event': 'BUY_BLOCKED_CASH'}
+- 2026-12-15T16:01:14Z SATA mark=68.2500 {'id': 'BB-SATA-4', 'symbol': 'SATA', 'event': 'FILLED_BUY', 'side': 'BUY', 'qty': 488.0717948717949, 'price': 68.25, 'cost': 33310.9}
 
 ## Rules
 
