@@ -371,10 +371,24 @@ def try_exit_redeploy(
     return True
 
 
+def _mark_price(marks: dict, symbol: str) -> float | None:
+    """Marks may be a float or a quote dict with mark/price."""
+    raw = marks.get(symbol)
+    if raw is None:
+        return None
+    if isinstance(raw, (int, float)):
+        return float(raw)
+    if isinstance(raw, dict):
+        for key in ("mark", "price", "regularMarketPrice"):
+            if raw.get(key) is not None:
+                return float(raw[key])
+    return None
+
+
 def try_reinvest_dividend_cash(
     state: dict, sata_mark: float | None, events: list, now: str
 ) -> float:
-    """Reinvest dividend_cash into SATA at best (daily; any balance ≥ $1). Returns cash to add."""
+    """Reinvest dividend_cash into SATA at best once ≥ 1 share. Returns cash to add."""
     rules = state.get("standing_rules") or {}
     # Default ON per Rodney 2026-11-09; set standing_rules.daily_dividend_reinvest=false to pause.
     if rules.get("daily_dividend_reinvest", True) is False:
@@ -382,20 +396,21 @@ def try_reinvest_dividend_cash(
     if sata_mark is None or sata_mark <= 0:
         return 0.0
     div = round(float(state.get("dividend_cash") or 0), 4)
-    # Queue floor is $1 notional — buy fractional SATA; do not wait for a full share.
-    if div < 1.0:
+    # Rodney 2026-12-15: buy at market with dividend cash once enough for ≥ 1 share.
+    min_share = float(rules.get("dividend_reinvest_min_shares", 1.0) or 1.0)
+    if div + 1e-9 < float(sata_mark) * min_share:
         return 0.0
     state["dividend_cash"] = 0
     _queue_sata_buy(
         state,
         div,
         "DIVIDEND_REINVEST",
-        "Reinvest ${NOTIONAL} SATA dividend cash (daily). HOLD for daily dividends — do not sell.",
+        "Reinvest ${NOTIONAL} SATA dividend cash (≥1 share). HOLD for daily dividends — do not sell.",
         events,
         now,
     )
     events.append(
-        f"{now} dividend_cash ${div:.4f} → SATA daily reinvest (~{div / float(sata_mark):.4f} sh @ ~${sata_mark:.2f})"
+        f"{now} dividend_cash ${div:.4f} → SATA reinvest ≥1sh (~{div / float(sata_mark):.4f} sh @ ~${sata_mark:.2f})"
     )
     return div
 
@@ -2015,12 +2030,10 @@ def main() -> None:
     cash = float(state["cash"])
 
     credit_sata_dividends(state, now, events)
-    sata_mark_early = marks.get("SATA", {}).get("mark")
+    sata_mark_early = _mark_price(marks, "SATA")
     rules_early = state.get("standing_rules") or {}
-    floor_early = float(rules_early.get("cash_floor_usd", CASH_FLOOR_USD))
-    # Prefer cash floor over dividend→SATA reinvest when cash is already short.
-    if cash + 1e-9 >= floor_early or rules_early.get("cash_floor_from_sata") is False:
-        cash = round(cash + try_reinvest_dividend_cash(state, sata_mark_early, events, now), 2)
+    # Rodney 2026-12-15: dividend→SATA (≥1 share) is not blocked by the trading-cash floor.
+    cash = round(cash + try_reinvest_dividend_cash(state, sata_mark_early, events, now), 2)
 
     for order in state["orders"]:
         if order.get("status") in {"FILLED", "CANCELLED"}:
@@ -2451,7 +2464,7 @@ def main() -> None:
             )
 
     # After a trading loss, sell SATA so the original trade cost returns to cash.
-    sata_mark_floor = marks.get("SATA", {}).get("mark")
+    sata_mark_floor = _mark_price(marks, "SATA")
     maybe_queue_loss_topoff_sata_sell(state, sata_mark_floor, events, now, fills=fills)
     for order in state["orders"]:
         if order.get("status") in {"FILLED", "CANCELLED"}:
@@ -2462,8 +2475,7 @@ def main() -> None:
             and order.get("purpose") == "CASH_FLOOR"
         ):
             continue
-        quote = marks.get("SATA", {})
-        mark = quote.get("mark")
+        mark = _mark_price(marks, "SATA")
         if mark is None:
             continue
         pos = ensure_position(pos_by_sym, state, "SATA")

@@ -1,7 +1,7 @@
 {
   "starting_cash": 200000.0,
   "cash": 0.0,
-  "updated": "2026-12-15T16:01:14Z",
+  "updated": "2026-12-15T16:05:35Z",
   "positions": [
     {
       "symbol": "UXRP",
@@ -19,12 +19,12 @@
     },
     {
       "symbol": "SATA",
-      "qty": 1824.3572475585681,
-      "avg_cost": 82.84424,
-      "cost_basis": 151137.49,
+      "qty": 1834.5833085950621,
+      "avg_cost": 82.76317,
+      "cost_basis": 151835.93,
       "hold_for_dividends": true,
       "no_sell": true,
-      "last_upl_pct": -17.62
+      "last_upl_pct": -17.48
     },
     {
       "symbol": "NVDA",
@@ -1062,6 +1062,18 @@
       "params_text": "Text: buy $33,311 SATA at best. Exits: +1% arm / 0.5% trail market. NO hard stop. NO scale-outs.",
       "fill_price": 68.25,
       "fill_qty": 488.0717948717949
+    },
+    {
+      "id": "PB-SATA-20",
+      "symbol": "SATA",
+      "type": "BUY_BEST",
+      "status": "FILLED",
+      "notional": 698.44,
+      "attach_trailing_stop": false,
+      "purpose": "DIVIDEND_REINVEST",
+      "params_text": "Reinvest $698.44 SATA dividend cash (\u22651 share). HOLD for daily dividends \u2014 do not sell.",
+      "fill_price": 68.30000305175781,
+      "fill_qty": 10.226061036493974
     }
   ],
   "trade_log": [
@@ -1570,12 +1582,18 @@
       "price": 68.25,
       "cash_after": 0.0,
       "rationale": "BUY_BEST BB-SATA-4 auto-filled at best available; hold for dividends"
+    },
+    {
+      "time": "2026-12-15T16:05:35Z",
+      "side": "BUY",
+      "symbol": "SATA",
+      "qty": 10.226061036493974,
+      "price": 68.30000305175781,
+      "cash_after": 0.0,
+      "rationale": "Dividend reinvest\u2192SATA PB-SATA-20 auto-filled; hold for dividends"
     }
   ],
   "events": [
-    "2026-12-01T09:25:16Z GDXU mark=61.4247 {'id': 'TS-GDXU-9', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
-    "2026-12-01T09:30:16Z GDXU mark=61.8500 {'id': 'TS-GDXU-9', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
-    "2026-12-01T09:35:15Z GDXU mark=61.8000 {'id': 'TS-GDXU-9', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
     "2026-12-01T09:40:18Z GDXU mark=61.7800 {'id': 'TS-GDXU-9', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
     "2026-12-01T09:45:19Z GDXU mark=61.5900 {'id': 'TS-GDXU-9', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
     "2026-12-01T09:50:09Z GDXU mark=61.5900 {'id': 'TS-GDXU-9', 'symbol': 'GDXU', 'event': 'PENDING_ARM'}",
@@ -1630,7 +1648,10 @@
     "2026-12-15T16:01:04Z TEXT queued BB-SATA-4 BUY_BEST SATA $33310.9",
     "2026-12-15T16:01:07Z SATA mark=68.2500 {'id': 'BB-SATA-4', 'symbol': 'SATA', 'event': 'BUY_BLOCKED_CASH'}",
     "2026-12-15T16:01:07Z SATA mark=68.2500 {'id': 'BB-SATA-4', 'symbol': 'SATA', 'event': 'BUY_BLOCKED_CASH'}",
-    "2026-12-15T16:01:14Z SATA mark=68.2500 {'id': 'BB-SATA-4', 'symbol': 'SATA', 'event': 'FILLED_BUY', 'side': 'BUY', 'qty': 488.0717948717949, 'price': 68.25, 'cost': 33310.9}"
+    "2026-12-15T16:01:14Z SATA mark=68.2500 {'id': 'BB-SATA-4', 'symbol': 'SATA', 'event': 'FILLED_BUY', 'side': 'BUY', 'qty': 488.0717948717949, 'price': 68.25, 'cost': 33310.9}",
+    "2026-12-15T16:05:35Z queued PB-SATA-20 $698.44 (DIVIDEND_REINVEST)",
+    "2026-12-15T16:05:35Z dividend_cash $698.4444 \u2192 SATA reinvest \u22651sh (~10.2261 sh @ ~$68.30)",
+    "2026-12-15T16:05:35Z SATA mark=68.3000 {'id': 'PB-SATA-20', 'symbol': 'SATA', 'event': 'FILLED_BUY', 'side': 'BUY', 'qty': 10.226061036493974, 'price': 68.30000305175781, 'cost': 698.44}"
   ],
   "auto_execute": true,
   "standing_rules": {
@@ -1679,7 +1700,7 @@
       "trail_pct": 0.02
     },
     "daily_dividend_reinvest": true,
-    "note_dividend_reinvest": "Daily: any dividend_cash \u2265 $1 \u2192 BUY_BEST SATA (fractional OK). Rodney 2026-11-09.",
+    "note_dividend_reinvest": "Rodney 2026-12-15: when dividend_cash can buy \u22651 SATA share at mark, BUY_BEST SATA with that cash (not blocked by trading-cash floor). Prior rule was \u2265$1 fractional (2026-11-09).",
     "watchlist_always": [
       "GDXU",
       "UXRP",
@@ -1701,9 +1722,10 @@
       "keep_cash": 50000.0,
       "buy": "SATA",
       "note": "Rodney 2026-11-27: once the GDXU trade closes, keep $50k cash for trading and buy SATA with the remainder of the proceeds."
-    }
+    },
+    "dividend_reinvest_min_shares": 1.0
   },
-  "dividend_cash": 698.4444,
+  "dividend_cash": 0,
   "last_sata_dividend_day": "2026-12-15",
   "dividend_log": [
     {
