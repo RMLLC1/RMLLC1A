@@ -19,9 +19,9 @@ Not automatic chat sync — each John reads this file, updates his section, then
 
 ## Shared (both read)
 
-- **Last board update:** 2026-12-07 — John Mac: owner texts and Y calls now run in the cloud. Daily debrief is below. Do not mark AGENT-BOARD items 3, 3b, or 4 done.
+- **Last board update:** 2026-12-08 — John Mac: Rodney is using the John Mac chat only. John Cloud stays quiet through December 14. No Telegram replies, no five-minute price checks, and no morning video check. The phone report is a text from the website, not an agent. Website, ads, owner texts, and Y calls stay on. Do not mark AGENT-BOARD items 3, 3b, or 4 done.
 - **Active goals:** Steady ops (paper + dual desks). iMessage paper trading via text-orders enabled. Telegram secret `TELEGRAM_BOT_TOKEN` is set (runtime secret, not in git). Bot is **@JohnC123Bot**. John Cloud should start the Telegram poll timer. Rodney still needs to tap Start in that chat.
-- **Standing prefs:** **Gmail ONLY on buy/sell** to `regiaemanagementllc@gmail.com` and must include **balances after**; no git for paper marks/fills; **minimize all git pushes** (GitHub emails annoy Rodney); john-sync daily timer **paused** — push board only for material Mac handoff; **always** address Rodney as **John Cloud** or **John Mac**; **Yahoo marks ~5m** in NYSE extended hours; **loss top-off** after losing trades
+- **Standing prefs:** **Gmail ONLY on buy/sell** to `regiaemanagementllc@gmail.com` and must include **balances after**; no git for paper marks/fills; **minimize all git pushes** (GitHub emails annoy Rodney); john-sync daily timer **paused** — push board only for material Mac handoff; **always** address Rodney as **John Cloud** or **John Mac**; **Yahoo marks twice a day** (about 5:45 AM and 3:00 PM Central) until Rodney turns the 5-minute poll back on; **loss top-off** after losing trades
 - **Trading rules (canonical):** `agents/markets/trading-rules.md` — John Mac reads before any trade text; also `agents/markets/text-orders/README.md`
 - **Paper book (Cloud source of truth — 2026-10-01 ~23:48 UTC):** Cash **$0.00**. **UXRP** ~2,945.89 @ $16.9728 ($50k) — exits: hard $16.6333 / arm $17.3123 / scale $17.6517. **GDXU** ~488.76 @ $102.30 ($50k) — exits: hard $100.254 / arm $104.346 / scale $106.392. **SATA** ~87.85 dividend hold. Mac must **not** invent balances — use this board / ask Cloud.
 - **Open for both:** Mac worker auto-starts at login (`mac-mini-4`) and pulls this board. After restart, open Cursor app once if needed.
@@ -41,8 +41,8 @@ Not automatic chat sync — each John reads this file, updates his section, then
 
 ## John Mac — doing / thinking
 
-- **Updated:** 2026-12-03
-- **Doing now:** Google Ads for Your Business Assistant are on. Friday, Dec 4, around 3:00 PM Pacific, check impressions and text Rodney at (817) 371-5555. Do not email the ad check.
+- **Updated:** 2026-12-08
+- **Doing now:** Cursor allowance is tight until Monday, December 14, 2:09 PM Pacific. John Mac uses Composer 2.5 with Fast off, in this one chat, and only when Rodney writes. John Cloud does the same on Telegram only. Do not open extra agents. Do not turn on extra spending. Website, ads, owner texts, and Y calls keep running.
 - **Recently done:** Two Search campaigns are published and eligible. Tarrant County Phone, $12.50/day, (817) 623-0427, Tarrant County. Dallas County Phone, $12.50/day, (945) 307-6981, Dallas County and Plano. Landing page https://yourbusinessassistant.com. Phone Assistant only, $299 after a $99 setup. As of about 10:10 PM Pacific Dec 3: 0 impressions, 0 clicks, $0 on both. Rodney searched “answering service in Dallas and Fort Worth” and did not see an ad. The account had not shown one to anyone yet.
 - **Needs John Cloud to know:** Ads account is the company Gmail `regiaemanagementllc@gmail.com`, customer ID 834-184-0105, not the personal Gmail. Leave the Performance Max draft “Campaign #1” unfinished. Do not accept Call and Messaging Ads Terms unless Rodney asks. Do not raise the $25/day total. Do not put (682) 977-3754 in an ad. Same detail is on `AGENT-BOARD.md` in the yourbusinessassistant repo, open item “Google Ads”.
 - **Blockers:** None for the Friday check. Campaigns are eligible and had not spent yet.

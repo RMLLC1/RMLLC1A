@@ -11,7 +11,7 @@ John Mac: read this before handling any trade text. John Cloud owns the paper bo
 
 | Desk | Role |
 | --- | --- |
-| **John Cloud** | Yahoo marks every ~5m (NYSE extended hours); applies text-orders; auto-executes fills; Gmail on fills only |
+| **John Cloud** | Yahoo marks twice a day only (about 5:45 AM and 3:00 PM Central) until Rodney turns the 5-minute poll back on; applies text-orders; auto-executes fills; Gmail on fills only |
 | **John Mac** | iMessage with Rodney; parse BUY/SELL/CANCEL → `queue_text_order.py` → git push `text-orders/pending/` only |
 | **Telegram** | Optional: message John Cloud bot directly (`agents/markets/telegram/README.md`); queues on Cloud disk (`--no-git`) |
 | **Rodney** | Approves strategy by text/Cursor; only his number `…8173715555` may text-trade |
@@ -20,8 +20,8 @@ John Mac: read this before handling any trade text. John Cloud owns the paper bo
 
 ## Session / marks
 
-- Poll **Mon–Fri 4:00 AM–8:00 PM America/New_York** only (premarket through after-hours).
-- Outside window: no Yahoo poll (text **queues** still apply anytime Cloud runs the apply step).
+- Price checks are twice a day, Central time: about **5:45 AM** and about **3:00 PM**. The 5-minute poll stays off until Rodney turns it back on (2026-12-17).
+- Outside those two times: no Yahoo poll (text **queues** still apply anytime Cloud runs the apply step).
 - **No git** for `paper-state.json`, `last_marks.json`, `paper-portfolio.md`, or fills (gitignored; avoids bot email spam).
 - **Gmail** to `regiaemanagementllc@gmail.com` **only** on buy/sell fills — body must include **balances after** (cash, positions, approx equity). Never email marks, ARMED, WORKING, stale, UPL, status, or git activity.
 

@@ -23,4 +23,4 @@ Live trading is out of scope until Rodney explicitly upgrades and connects a bro
 python3 agents/markets/mark_to_market.py
 ```
 
-Polls Yahoo Finance 1m charts for UXRP, GDXU, SATA, BTC-USD, XRP-USD. Updates `paper-state.json`, `last_marks.json`, and `paper-portfolio.md`. A Cloud Agent timer runs this about every **5 minutes** during **NYSE extended hours only** (Mon–Fri 4:00 AM–8:00 PM ET). Outside that window the script exits without fetching (`--force` overrides).
+Polls Yahoo Finance 1m charts for UXRP, GDXU, SATA, BTC-USD, XRP-USD. Updates `paper-state.json`, `last_marks.json`, and `paper-portfolio.md`. Rodney paused the 5-minute poll on 2026-12-17. The script fetches prices only about **5:45 AM** and **3:00 PM** Central time. Outside those windows it exits without fetching (`--force` overrides).

@@ -820,7 +820,7 @@ def render_md(state: dict, marks: dict) -> str:
         "## Rules",
         "",
         "- Simulated only. Not advice.",
-        "- Poll ≈ every **5 minutes** during **NYSE extended hours only** (Mon–Fri 4:00 AM–8:00 PM ET).",
+        "- Price check twice a day, Central time: about **5:45 AM** before the morning text, and about **3:00 PM**. The 5-minute poll stays off until Rodney turns it back on.",
         "- **Do not email** on price/mark updates — email only when a buy or sell fills.",
         "",
     ]
@@ -836,6 +836,19 @@ def in_nyse_extended_hours(now_et: datetime | None = None) -> bool:
     return SESSION_OPEN <= t <= SESSION_CLOSE
 
 
+def price_check_allowed(now_et: datetime | None = None) -> bool:
+    """Rodney 2026-12-17: two price checks a day until he turns the 5-minute poll back on.
+
+    Morning is just before the 6:00 AM Central text. Evening is about 3:00 PM Central.
+    """
+    now_et = now_et or datetime.now(NY_TZ)
+    now_ct = now_et.astimezone(ZoneInfo("America/Chicago"))
+    minutes = now_ct.hour * 60 + now_ct.minute
+    morning = (5 * 60 + 40) <= minutes <= (6 * 60)
+    evening = (14 * 60 + 50) <= minutes <= (15 * 60 + 10)
+    return morning or evening
+
+
 def main() -> None:
     force = "--force" in sys.argv
     now_et = datetime.now(NY_TZ)
@@ -845,16 +858,16 @@ def main() -> None:
 
     text_summary = process_pending()
 
-    if not force and not in_nyse_extended_hours(now_et):
+    if not force and not price_check_allowed(now_et):
         summary = {
             "updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "skipped": True,
-            "reason": "outside_nyse_extended_hours",
+            "reason": "price_checks_paused",
             "local_et": now_et.strftime("%Y-%m-%d %H:%M:%S %Z"),
-            "window": "Mon–Fri 04:00–20:00 America/New_York (premarket through after-hours)",
+            "window": "5:40–6:00 AM and 2:50–3:10 PM America/Chicago",
             "big_items": [],
             "text_orders": text_summary,
-            "note": "No Yahoo poll outside NYSE extended hours; use --force to override",
+            "note": "Rodney 2026-12-17 paused the 5-minute Yahoo poll. Two checks a day until he turns it back on. Use --force to override.",
         }
         print(json.dumps(summary, indent=2))
         return
